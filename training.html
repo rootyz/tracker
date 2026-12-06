@@ -1,0 +1,4578 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f4ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Ascent mobility, climbing and muscle-up training checklists with exercise guides and local progress tracking.">
+<title>Ascent · Training tracker</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --bg: #f4f4ed;
+  --paper: #fffef9;
+  --ink: #202a24;
+  --muted: #586358;
+  --line: #d6dbcd;
+  --soft: #ecf0e2;
+  --accent: #415f31;
+  --active: #d9ecae;
+  --brand: #daeeb0;
+  --shadow: 0 2px 6px #26351d08;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #171e1a;
+  --paper: #222c25;
+  --ink: #ebefdf;
+  --muted: #bac5b5;
+  --line: #465449;
+  --soft: #2c3b2e;
+  --accent: #c0dc96;
+  --active: #3d5337;
+  --shadow: none;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.53 'Avenir Next',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+html {
+  scroll-padding-top: 18px;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button,
+a {
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #799a41;
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.12;
+  letter-spacing: -0.043em;
+}
+button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+button:hover,
+.session-row:hover,
+.jump:hover {
+  background: var(--soft);
+}
+button:disabled {
+  opacity: 0.55;
+}
+.ico {
+  width: 19px;
+  height: 19px;
+  vertical-align: middle;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mono,
+.eyebrow,
+.dose,
+.stat,
+.mode small,
+.pill,
+.date,
+.fraction,
+.tag {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.shell {
+  max-width: 1600px;
+  margin: auto;
+}
+.rail {
+  width: 222px;
+  position: fixed;
+  inset-block: 0;
+  padding: 37px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  z-index: 4;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    italic 900 29px/1 'Arial Black',
+    'Avenir Next',
+    sans-serif;
+  letter-spacing: -1.9px;
+  padding: 0 7px;
+}
+.brand:hover {
+  text-decoration: none;
+}
+.mark {
+  width: 36px;
+  height: 35px;
+}
+.rail nav {
+  display: grid;
+  gap: 5px;
+  margin-top: 55px;
+}
+.rail nav a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 13px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 620;
+}
+.rail nav a:hover,
+.rail nav a.active {
+  background: var(--soft);
+  text-decoration: none;
+  color: var(--ink);
+}
+.rail nav a.active {
+  background: var(--active);
+}
+.rail-bottom {
+  margin-top: auto;
+  display: grid;
+  gap: 9px;
+}
+.rail-bottom label,
+.fld {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+.rail-bottom select {
+  margin-top: 3px;
+}
+.rail-bottom select,
+.rail-bottom button {
+  width: 100%;
+  min-height: 38px;
+}
+.rail-bottom button {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+}
+main {
+  margin-left: 222px;
+  padding: 26px clamp(22px, 3vw, 54px) 65px;
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.crumbs b {
+  color: var(--ink);
+}
+.date {
+  font-size: 11px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0.045em;
+}
+.date .ico {
+  width: 15px;
+}
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #23382d;
+  color: #fafbf0;
+  margin-bottom: 27px;
+  padding: 32px clamp(24px, 3vw, 44px);
+  min-height: 222px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero .land {
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 52%;
+  z-index: -1;
+  overflow: visible;
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #23382d 0%,
+    #23382d 43%,
+    #23382da8 62%,
+    transparent 80%
+  );
+  z-index: -1;
+}
+.hero .eyebrow {
+  color: #d7eda8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow,
+.tag {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+.hero h1 {
+  font-size: clamp(34px, 4.1vw, 65px);
+  font-weight: 730;
+  letter-spacing: -0.065em;
+  margin: 10px 0 9px;
+  max-width: 74%;
+}
+.hero p {
+  color: #e1e9d8;
+  max-width: min(53%, 570px);
+  font-size: 15px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 18px;
+}
+.hero-meta span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: #e3edcc;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hero-meta .ico {
+  height: 15px;
+  width: 15px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 24%, 320px);
+  gap: clamp(16px, 2vw, 30px);
+  align-items: start;
+}
+.columns > * {
+  min-width: 0;
+}
+.side {
+  display: grid;
+  gap: 15px;
+  position: sticky;
+  top: 15px;
+}
+.panel {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.panel h2,
+.panel h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+.panel p + p {
+  margin-top: 8px;
+}
+.panel p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.side .panel h2 {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.side .panel h2 .ico {
+  color: var(--accent);
+  width: 18px;
+}
+.jump,
+.session-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 6px 0;
+  color: var(--ink);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.jump:last-child,
+.session-row:last-child {
+  border: 0;
+}
+.jump b {
+  font-weight: 580;
+}
+.jump .fraction {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+.section-title {
+  font-size: clamp(23px, 2.1vw, 34px);
+  line-height: 1.16;
+}
+.sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 5px;
+}
+.heading-row,
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.mode {
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.mode[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--active);
+  border-color: var(--accent);
+}
+.mode small {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.86;
+  margin-left: 4px;
+}
+.overview {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 19px;
+  margin-bottom: 25px;
+}
+.overview strong {
+  font-size: 14px;
+}
+.overview .fraction {
+  color: var(--accent);
+  font-size: 13px;
+}
+.overview .sub {
+  font-size: 13px;
+}
+.meter {
+  height: 7px;
+  margin-top: 11px;
+  border-radius: 20px;
+  background: var(--line);
+  overflow: hidden;
+}
+.meter i {
+  height: 100%;
+  display: block;
+  background: var(--accent);
+  border-radius: inherit;
+}
+.group {
+  margin: 0 0 29px;
+  scroll-margin-top: 15px;
+}
+.group-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 13px;
+}
+.group-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.group-header h2 {
+  font-size: clamp(21px, 1.8vw, 28px);
+}
+.group-header p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.cards {
+  display: grid;
+  gap: 9px;
+}
+.exercise {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 19px;
+  box-shadow: var(--shadow);
+}
+.exercise.checked {
+  border-color: var(--accent);
+}
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.exercise-head h3 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.exercise-head .dose {
+  margin-left: auto;
+  text-align: right;
+}
+.dose,
+.pill {
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 5px;
+  padding: 4px 7px;
+  line-height: 1.5;
+}
+.check {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.check input,
+.criterion input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  margin: 0;
+}
+.checked .exercise-head h3 {
+  color: var(--accent);
+}
+.instructions {
+  margin: 13px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.instructions div {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 9px;
+}
+.instructions dt {
+  font-size: 11px;
+  font-weight: 750;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.instructions dd {
+  margin: 0;
+}
+.optional {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.switcher {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.switcher select {
+  max-width: 100%;
+  width: auto;
+}
+.session-row strong {
+  display: block;
+  font-size: 14px;
+}
+.session-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.session-row .arrow {
+  margin-left: auto;
+  color: var(--accent);
+}
+.session-row {
+  padding: 10px 0;
+}
+.session-row:hover {
+  text-decoration: none;
+}
+.inline-link {
+  font-weight: 650;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.side .inline-link {
+  font-size: 13px;
+  display: inline-block;
+  margin-top: 9px;
+}
+.panel.accent {
+  background: var(--soft);
+}
+.stack {
+  display: grid;
+  gap: 18px;
+}
+.list {
+  margin: 0;
+  padding-left: 21px;
+}
+.list li + li {
+  margin-top: 7px;
+}
+.basic-head {
+  margin: 23px 0 13px;
+  font-size: 24px;
+}
+.criterion {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 41px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.criterion input {
+  flex: none;
+}
+input[type='text'],
+input[type='number'],
+select {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 9px;
+  border-radius: 7px;
+  width: 100%;
+  min-width: 0;
+}
+.form-grid {
+  display: grid;
+  gap: 13px;
+  margin: 14px 0;
+}
+.form-grid label {
+  font-size: 13px;
+  font-weight: 620;
+}
+.form-grid input,
+.form-grid select {
+  margin-top: 5px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 8px 15px;
+  font-weight: 650;
+  font-size: 13px;
+}
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.primary:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+.note {
+  padding: 14px 17px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 14px;
+  margin-top: 13px;
+}
+.record {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.record:last-child {
+  border: 0;
+}
+.record small {
+  color: var(--muted);
+}
+.err {
+  color: var(--accent);
+  font-size: 13px;
+  min-height: 1.1em;
+}
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+}
+.timer strong {
+  font-size: 25px;
+  line-height: 1.1;
+}
+.timer .stat {
+  font-size: 11px;
+  color: var(--muted);
+  margin-right: auto;
+}
+.timer .btn {
+  min-height: 32px;
+}
+.mobile-config {
+  display: none;
+}
+.settings-wrap {
+  margin-top: auto;
+}
+.week-days {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+}
+.week-days span {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+.week-days i {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  margin: 4px auto;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+}
+.week-days .complete {
+  background: var(--active);
+  color: var(--ink);
+}
+.week-days .today {
+  border-color: var(--accent);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.section-gap {
+  margin-top: 21px;
+}
+.back {
+  font-size: 13px;
+  color: var(--muted);
+}
+.refs {
+  margin-top: 10px;
+  display: flex;
+  gap: 9px 15px;
+  flex-wrap: wrap;
+}
+.refs a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+.plain-list {
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.plain-list li {
+  margin: 7px 0;
+}
+@media (min-width: 1600px) {
+  .rail {
+    margin-left: calc((100vw - 1600px) /2);
+  }
+}
+@media (max-width: 1150px) {
+  .rail {
+    width: 175px;
+    padding: 28px 13px 20px;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .rail nav {
+    margin-top: 39px;
+  }
+  main {
+    margin-left: 175px;
+    padding-inline: 22px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 16px;
+  }
+  .exercise-head {
+    flex-wrap: wrap;
+  }
+  .exercise-head .dose {
+    margin-left: 39px;
+    text-align: left;
+  }
+  .exercise-head h3 {
+    flex: 1 1 calc(100% - 44px);
+  }
+}
+@media (max-width: 900px) {
+  .rail {
+    width: auto;
+    position: static;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rail nav {
+    display: flex;
+    gap: 3px;
+    margin: 0;
+  }
+  .rail nav a {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  .mark {
+    width: 29px;
+    height: 29px;
+  }
+  .settings-wrap {
+    display: none;
+    order: 4;
+    flex-basis: 100%;
+  }
+  .settings-wrap.open {
+    display: block;
+  }
+  .rail-bottom {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+  }
+  .rail-bottom > * {
+    flex: 1 1 100px;
+  }
+  .mobile-config {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+  }
+  main {
+    margin-left: 0;
+    padding: 19px 18px 50px;
+  }
+  .hero {
+    padding: 28px;
+    min-height: 205px;
+  }
+}
+@media (max-width: 730px) {
+  .columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .columns > div,
+  .side {
+    width: 100%;
+  }
+  .side {
+    position: static;
+  }
+  .columns > .side {
+    order: 0;
+  }
+  .mobile-index {
+    display: block;
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .rail nav {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 4px 0 -3px;
+  }
+  .rail nav a {
+    justify-content: center;
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px 3px;
+  }
+  .rail nav .ico {
+    width: 15px;
+  }
+  .mobile-config {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .settings-wrap {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .hero h1 {
+    max-width: 83%;
+    font-size: 38px;
+  }
+  .hero p {
+    max-width: 78%;
+    font-size: 14px;
+  }
+  .hero .land {
+    width: 60%;
+    opacity: 0.74;
+  }
+  .hero:after {
+    background: linear-gradient(
+      90deg,
+      #23382d 0%,
+      #23382def 47%,
+      #23382d35 100%
+    );
+  }
+  .hero {
+    padding: 22px;
+    min-height: 190px;
+    margin-bottom: 17px;
+  }
+  .topbar {
+    margin-bottom: 13px;
+  }
+  .date {
+    font-size: 10px;
+  }
+  .exercise {
+    padding: 14px;
+  }
+  .exercise-head h3 {
+    font-size: 18px;
+  }
+  .group-header h2 {
+    font-size: 23px;
+  }
+  .mode {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .mode small {
+    display: none;
+  }
+  .side .panel {
+    padding: 16px;
+  }
+  .overview {
+    margin-bottom: 20px;
+  }
+  .instructions div {
+    grid-template-columns: 50px 1fr;
+    gap: 6px;
+  }
+  .switcher {
+    display: block;
+  }
+  .switcher select {
+    display: block;
+    margin-top: 4px;
+    width: 100%;
+  }
+  .tag {
+    font-size: 9px;
+  }
+  .rail-bottom {
+    padding-bottom: 8px;
+  }
+  .btn {
+    min-height: 42px;
+  }
+}
+@media (min-width: 731px) {
+  .mobile-index {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  main {
+    padding-inline: 12px;
+  }
+  .hero {
+    padding: 17px;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  .date .ico {
+    display: none;
+  }
+  .hero p {
+    max-width: 90%;
+  }
+  .rail {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .meter i {
+    transition: width 0.2s ease;
+  }
+}
+
+.guide-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 9px;
+}
+.guide-switch > span {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.guide-switch .modes {
+  margin: 0;
+}
+.guide-switch .mode {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+.exercise details {
+  margin-top: 8px;
+}
+.exercise summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.exercise summary:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.next-ex {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.next-ex .ico {
+  width: 14px;
+  height: 14px;
+}
+.exercise {
+  scroll-margin-top: 12px;
+}
+
+/* The contour sheet sits outside the app root so checking a set never restarts it. */
+.terrain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  color: #647d55;
+  background: radial-gradient(ellipse at 87% 14%, #cbd9af6b, transparent 53%);
+}
+.terrain svg {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  opacity: 0.2;
+}
+html[data-theme='dark'] .terrain {
+  color: #a7bd8c;
+  background: radial-gradient(ellipse at 85% 12%, #344c365c, transparent 58%);
+}
+html[data-theme='dark'] .terrain svg {
+  opacity: 0.15;
+}
+#root {
+  position: relative;
+  z-index: 1;
+}
+.hero .land circle {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes contour-drift {
+  from {
+    transform: translate(-1.1%, 0.8%) rotate(-0.6deg);
+  }
+  to {
+    transform: translate(1.3%, -0.9%) rotate(0.5deg);
+  }
+}
+@keyframes alpine-sun {
+  from {
+    transform: translate(-3px, 3px);
+  }
+  to {
+    transform: translate(4px, -4px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-scenery='auto'] .terrain svg {
+    animation: contour-drift 32s ease-in-out infinite alternate;
+  }
+  html[data-scenery='auto'] .hero .land circle {
+    animation: alpine-sun 20s ease-in-out infinite alternate;
+  }
+}
+@media print {
+  .terrain {
+    display: none;
+  }
+}
+
+.home-workout-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--active);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin-bottom: 12px;
+}
+.home-workout-link small {
+  display: block;
+  color: var(--muted);
+}
+.home-workout-link .ico:last-child {
+  margin-left: auto;
+}
+.movement-guide {
+  display: grid;
+  grid-template-columns: minmax(134px, 30%) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.movement-guide .instructions {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.exercise {
+  container-type: inline-size;
+}
+.movement-plate {
+  --figure: #304439;
+  --jersey: #66834b;
+  --far: #899b80;
+  --prop: #71826a;
+  --ground: #bdcbb4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  align-self: start;
+  margin: 0;
+  padding: 8px 4px 7px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--accent);
+}
+html[data-theme='dark'] .movement-plate {
+  --figure: #e3eadc;
+  --jersey: #a6c58e;
+  --far: #839d84;
+  --prop: #afbf9d;
+  --ground: #566e56;
+}
+.pose-frame {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.pose-frame svg {
+  display: block;
+  width: 100%;
+  max-width: 95px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pose-frame span {
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+  margin: 3px 1px 0;
+}
+.pose-next {
+  font-size: 13px;
+  color: var(--prop);
+}
+.figure-head {
+  fill: var(--figure);
+}
+.figure-body {
+  stroke: var(--jersey);
+  stroke-width: 7.8;
+}
+.figure-limb,
+.figure-leg {
+  stroke: var(--figure);
+  stroke-width: 4.1;
+}
+.figure-far {
+  stroke: var(--far);
+  stroke-width: 3.6;
+}
+.apparatus {
+  stroke: var(--prop);
+  stroke-width: 2.4;
+}
+.fig-mark,
+.fig-detail {
+  stroke: var(--jersey);
+  stroke-width: 2;
+}
+.fig-ground {
+  stroke: var(--ground);
+  stroke-width: 1;
+}
+@container (max-width:590px) {
+  .movement-guide {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .movement-plate {
+    justify-self: start;
+    width: min(100%, 224px);
+  }
+}
+
+.embedded .shell{max-width:none}.embedded .rail{width:auto;position:static;inset:auto;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;margin:0;padding:7px 12px;gap:8px;justify-content:space-between;border:0;border-bottom:1px solid var(--line)}
+.embedded .rail .brand,.embedded .topbar{display:none}.embedded .rail nav{display:flex;flex:1;flex-wrap:wrap;margin:0;gap:3px}.embedded .rail nav a{padding:7px 10px;font-size:13px}.embedded .mobile-config{display:grid}.embedded .settings-wrap{display:none;order:4;flex-basis:100%}.embedded .settings-wrap.open{display:block}.embedded .rail-bottom{display:flex;align-items:end;flex-wrap:wrap}.embedded .rail-bottom>*{flex:1 1 105px}.embedded main{margin:0;padding:15px clamp(8px,2vw,24px) 36px}.embedded .hero{min-height:165px}
+@media(max-width:600px){.embedded .rail nav a{font-size:11px;padding:7px 4px}.embedded .rail nav a .ico{display:none}}
+.agenda-day{padding:12px;border-bottom:1px solid var(--line)}.agenda-day[aria-current=date]{background:var(--soft);border-left:3px solid var(--ink)}.agenda-day>small{display:block;color:var(--muted)}.agenda-day .session-row{border:0}#mobility-guide{scroll-margin-top:1em}</style>
+</head>
+<body>
+<div class="terrain" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <path id="ridge-contour" vector-effect="non-scaling-stroke" d="M-262 -42C-231 -103 -159 -82 -107 -128S12 -185 51 -150 81 -105 143 -100 247 -99 276 -45 232 26 180 53 131 133 58 128 2 94 -50 102 -151 151 -203 112 -291 20 -262 -42Z"/>
+      <g id="ridge-series" fill="none" stroke="currentColor" stroke-width="1">
+        <use href="#ridge-contour" transform="scale(0.39)"/>
+        <use href="#ridge-contour" transform="scale(0.495)"/>
+        <use href="#ridge-contour" transform="scale(0.6)"/>
+        <use href="#ridge-contour" transform="scale(0.705)"/>
+        <use href="#ridge-contour" transform="scale(0.81)"/>
+        <use href="#ridge-contour" transform="scale(0.915)"/>
+        <use href="#ridge-contour" transform="scale(1.02)"/>
+        <use href="#ridge-contour" transform="scale(1.125)"/>
+        <use href="#ridge-contour" transform="scale(1.23)"/>
+        <use href="#ridge-contour" transform="scale(1.335)"/>
+        <use href="#ridge-contour" transform="scale(1.44)"/>
+        <use href="#ridge-contour" transform="scale(1.545)"/>
+        <use href="#ridge-contour" transform="scale(1.65)"/>
+        <use href="#ridge-contour" transform="scale(1.755)"/>
+        <use href="#ridge-contour" transform="scale(1.86)"/>
+        <use href="#ridge-contour" transform="scale(1.965)"/>
+        <use href="#ridge-contour" transform="scale(2.07)"/>
+      </g>
+    </defs>
+    <use href="#ridge-series" transform="translate(1135 200) rotate(-23)"/>
+    <use href="#ridge-series" transform="translate(245 825) rotate(19) scale(1.2)"/>
+  </svg>
+</div>
+<div id="root"></div><noscript>Enable JavaScript to view and track your training sessions.</noscript>
+<script src="./weekly-schedule.js"></script>
+<script>
+'use strict';
+// Each entry describes one movement. Programs supply the dose and tracking identity.
+const guides = {};
+function guide(id, title, setup, movement, cue) {
+  guides[id] = { id, title, setup, movement, cue };
+}
+guide(
+  'tilt',
+  'Supine pelvic tilt',
+  'Lie on your back with knees bent and feet hip-width. Rest your fingertips on the two front hip bones.',
+  'Exhale and gently roll your belt line toward your ribs. Inhale and roll the other way a little, then find a comfortable middle position.',
+  'The movement is small. Keep your heels down and your bottom on the floor.',
+);
+guide(
+  'cat',
+  'Cat–cow',
+  'Start on hands and knees, wrists below shoulders and knees below hips.',
+  'Breathe out as you tip your pelvis under and round your back. Breathe in as you tip it forward and gently lengthen your chest.',
+  'Let the pelvis start the motion. Move smoothly through a comfortable range.',
+);
+guide(
+  'bird',
+  'Bird dog',
+  'Set up on all fours and lightly brace your abdomen. Look at the floor between your hands.',
+  'Slide one leg back and reach the opposite arm forward. Hold while breathing, return slowly and alternate sides.',
+  'Keep both hip bones facing the floor. Shorten your reach if your lower back arches.',
+);
+guide(
+  'breath',
+  '90/90 hip lift & breathing',
+  'Lie on your back with feet against a wall and hips and knees bent roughly to right angles.',
+  'Gently drag your heels down without moving them. Exhale slowly as your pelvis rolls back a little, then inhale into the sides of your ribs.',
+  'Use light heel pressure and a small tilt. Relax your neck between breaths.',
+);
+guide(
+  'supSlide',
+  'Supine sciatic slider',
+  'Lie on your back. Support one thigh with both hands, keeping the knee bent at a comfortable angle.',
+  'Gently extend the knee as the toes point away. Bend the knee as you bring the toes toward you. Keep moving slowly without holding the end position.',
+  'Use only if advised for your leg symptoms. Stop if it brings on pain or tingling.',
+);
+guide(
+  'seatSlide',
+  'Seated sciatic slider',
+  'Sit near the front of a stable chair with both feet on the floor.',
+  'Gently straighten one knee, point your toes and look slightly up. Lower the foot as you gently lower your chin. Repeat smoothly.',
+  'Use the range and dose advised by your physiotherapist. The movement should be painless.',
+);
+guide(
+  'bridge',
+  'Glute bridge',
+  'Lie on your back, knees bent and feet flat about hip-width apart.',
+  'Exhale, gently tip the pelvis back and press through both feet. Lift your hips until your trunk and thighs line up, then lower slowly.',
+  'Finish by squeezing the glutes. If your low back takes over, lift a little less.',
+);
+guide(
+  'oneBridge',
+  'Single-leg bridge',
+  'Begin in a bridge setup. Lift one foot just off the floor with the knee still bent.',
+  'Push through the planted foot and raise your hips. Pause with both hip bones level, then lower before the next rep.',
+  'If the pelvis twists, use a two-leg bridge or rest the spare heel lightly on the floor.',
+);
+guide(
+  'hinge',
+  'Single-leg Romanian deadlift',
+  'Stand beside a support with one knee soft. Touch the support lightly if balance limits your hinge.',
+  'Send the free heel backward as your chest tips forward. Keep your hips square and drive through the standing foot to come upright.',
+  'Move from the hip. Stop the descent when you can no longer keep your pelvis level.',
+);
+guide(
+  'dead',
+  'Dead bug',
+  'Lie on your back with arms reaching up and knees over hips. Exhale until the lower ribs settle.',
+  'Slowly lower one heel and the opposite arm away. Return to the start, then alternate sides.',
+  'Keep breathing. Shorten the reach or tap only the heel if your back lifts away.',
+);
+guide(
+  'cossack',
+  'Cossack squat',
+  'Take a wide stance and hold a stable support if useful. Keep both heels grounded to start.',
+  'Shift your hips over one foot and bend that knee as the other leg lengthens. Push the floor away to return and alternate sides.',
+  'Let the bent knee track with the toes. Choose a depth you can reverse smoothly.',
+);
+guide(
+  'good',
+  'Good morning',
+  'Stand with soft knees, feet hip-width and hands at your hips or crossed over your chest.',
+  'Send your hips backward, tipping the torso forward as one unit. Press through both feet and stand tall.',
+  'Keep your ribs aligned with the pelvis. A small controlled hinge is enough.',
+);
+guide(
+  'switch',
+  '90/90 hip switches',
+  'Sit with knees bent and feet wider than your hips. Place hands behind you for support.',
+  'Lower both knees toward one side, then slowly guide them through the middle to the other side. Adjust the angles to suit your hips.',
+  'Keep the movement in a comfortable hip range. Use more hand support for a pinching sensation.',
+);
+guide(
+  'cars',
+  'Controlled hip circles',
+  'Stand facing a support with your weight on one foot. Keep the standing knee soft.',
+  'Lift the free knee, open it sideways, rotate the thigh and sweep it behind you. Reverse along the same path.',
+  'Keep your waistband level. Make the circle smaller when your trunk begins to sway.',
+);
+guide(
+  'slr',
+  'Active straight-leg raise hold',
+  'Lie on your back with one knee bent and the other leg long. Keep your neck relaxed.',
+  'Lift the long leg only as high as you can hold with a quiet pelvis. Breathe during the hold and lower slowly.',
+  'A small knee bend is fine. Skip this accessory if it reproduces radiating symptoms.',
+);
+guide(
+  'flexor',
+  'Half-kneeling hip-flexor stretch',
+  'Kneel on a pad with the opposite foot in front. Keep your torso tall and steady yourself if needed.',
+  'Gently tuck the pelvis, squeeze the rear glute and shift forward slightly. Breathe into a mild stretch at the front of the rear hip.',
+  'Keep the ribs over the pelvis. Stop or adjust for pinching at the front of the hip.',
+);
+guide(
+  'hollow',
+  'Hollow-body hold',
+  'Lie on your back with knees tucked and arms reaching toward your heels.',
+  'Exhale and lift your shoulder blades slightly. Extend one leg or both as far as you can while keeping your lower back in gentle contact with the floor.',
+  'Breathe throughout. Bring the knees closer as soon as the low back arches.',
+);
+guide(
+  'cardio',
+  'Easy cardio',
+  'Choose walking, cycling or a gentle jog with room to move freely.',
+  'Begin easy and gradually increase your pace until you feel warmer and your breathing quickens slightly.',
+  'Keep a pace at which you can speak in full sentences.',
+);
+guide(
+  'walk',
+  'Easy walk',
+  'Choose a comfortable route and start with a relaxed stride.',
+  'Settle into a conversational pace. Let your arms swing naturally and slow down on hills as needed.',
+  'Finish with enough energy for the mobility session.',
+);
+guide(
+  'arms',
+  'Arm circles',
+  'Stand tall with relaxed knees and arms out to the sides.',
+  'Draw small circles and gradually increase their size. Reverse direction halfway through.',
+  'Keep your shoulders away from your ears and your ribs quiet.',
+);
+guide(
+  'wrists',
+  'Wrist circles',
+  'Hold your forearms in front of you with elbows relaxed and hands loosely closed.',
+  'Trace slow circles with both wrists, then reverse direction. Open and close your hands between rounds.',
+  'Move the wrists freely without forcing the end of the circle.',
+);
+guide(
+  'pass',
+  'Shoulder pass-through',
+  'Use a broomstick or band with a wide, comfortable grip. Begin with hands in front of your thighs.',
+  'Lift the arms overhead and continue behind you only as far as feels smooth. Return along the same arc.',
+  'Widen the grip or stop overhead if you need to arch your back or feel a pinch.',
+);
+guide(
+  'scap',
+  'Scapular pull-up',
+  'Use a secure bar. Hang with straight elbows and keep foot support if full bodyweight is too demanding.',
+  'Draw your shoulders gently down to lift your body a few centimetres. Pause, then let your shoulders rise under control.',
+  'Keep the elbows long and avoid swinging.',
+);
+guide(
+  'ytw',
+  'Prone Y–T–W',
+  'Lie face down with your forehead supported. Start with arms diagonally overhead in a Y and thumbs up.',
+  'Lift your hands a few centimetres, lower, then repeat with arms out in a T and elbows bent in a W. Move slowly through each position.',
+  'Lead from the shoulder blades. Keep your neck long and ribs against the floor.',
+);
+guide(
+  'rotate',
+  'Side-lying external rotation',
+  'Lie on your side with the top elbow bent to 90° and a folded towel between elbow and ribs. Hold a very light object.',
+  'Rotate the forearm up while the elbow stays against the towel. Lower it slowly toward your abdomen.',
+  'Stop before the shoulder or torso rolls backward.',
+);
+guide(
+  'ramp',
+  'Bouldering warm-up',
+  'Choose large holds and easy routes with reliable footholds.',
+  'Climb several easy problems, then move toward moderate difficulty in small steps. Rest and downclimb where practical.',
+  'Increase difficulty only while foot placements and grip stay relaxed.',
+);
+guide(
+  'limit',
+  'Limit bouldering',
+  'Pick a few challenging problems with a clear landing and decide which movement to practise.',
+  'Make a focused attempt, note one adjustment and recover fully before repeating. Move on when attempts lose precision.',
+  'Use the session for high-quality movement. Stop for sharp finger or shoulder pain.',
+);
+guide(
+  'project',
+  'Projecting',
+  'Choose one or two problems with a specific sequence you want to unlock.',
+  'Inspect the footholds, try the crux in isolation, then link it to the preceding moves. Rest between attempts.',
+  'Change one detail at a time so you can tell what helped.',
+);
+guide(
+  'volume',
+  'Bouldering volume circuit',
+  'Choose problems you can normally finish with several moves in reserve.',
+  'Climb at a steady pace across different angles. Rest enough to place your feet accurately on every route.',
+  'Reduce difficulty when your grip or footwork deteriorates.',
+);
+guide(
+  'feet',
+  'Silent feet',
+  'Select an easy climb with clear footholds. Look at a foothold before moving your foot.',
+  'Place the toe quietly on your chosen spot, transfer weight, then look for the next hold.',
+  'Count clean first placements. Slow down after a scrape or readjustment.',
+);
+guide(
+  'sloper',
+  'Sloper practice',
+  'Choose an easy route with rounded holds and secure feet.',
+  'Spread your fingers over the hold, adjust your hips underneath it and test which direction gives the best friction.',
+  'Keep your shoulders engaged and use your feet to reduce grip demand.',
+);
+guide(
+  'slab',
+  'Slab balance',
+  'Find a low-angle climb within your comfort range with a clear landing.',
+  'Move your hips over the standing foot before lifting the other one. Pause in balance before reaching.',
+  'Press through the shoe and keep the hands light.',
+);
+guide(
+  'half',
+  'Half-crimp repeaters',
+  'Choose a comfortable edge and keep a foothold available to unload. Place four fingertips on the edge with the thumb relaxed.',
+  'Bend the middle finger joints roughly to right angles and load the grip gradually. Release completely in each rest interval.',
+  'Keep the effort submaximal. Stop for local finger pain or a grip that starts to open.',
+);
+guide(
+  'open',
+  'Open-hand repeaters',
+  'Choose a comfortable edge with room for four fingers. Use foot support to adjust load.',
+  'Hang with a relaxed open-hand shape and engaged shoulders. Step down between intervals and rest fully between sets.',
+  'Keep your thumb free and choose a hold that lets you repeat the same grip.',
+);
+guide(
+  'barHang',
+  'Bar hang',
+  'Use a secure bar within reach of a step. Wrap both hands around it about shoulder-width apart.',
+  'Take weight gradually through your hands and keep the shoulders comfortable. Return your feet to the step before releasing.',
+  'Use foot assistance for an easy effort. End the set before the fingers slip.',
+);
+guide(
+  'towel',
+  'Towel hang',
+  'Drape a strong, intact towel over a fixed bar and take one end in each hand. Keep a step within reach.',
+  'Load the towel gradually, keep your shoulders active and unload onto the step between efforts.',
+  'Leave enough grip to step down deliberately. Use your feet to reduce load.',
+);
+guide(
+  'offsetHang',
+  'Uneven towel hang',
+  'Hold the bar with one hand and a towel draped over it with the other. Start with feet supported.',
+  'Shift a little weight toward the bar hand and hold without twisting. Unload before swapping sides.',
+  'Keep both shoulders engaged and shorten the set if the towel begins to slip.',
+);
+guide(
+  'loadedHang',
+  'Weighted bar hang',
+  'Secure a small load close to your body and set up beneath a fixed bar with a step.',
+  'Take the bar in both hands and gradually lift weight from your feet. Hold still, then return to the step.',
+  'Use only a load you can lower safely. Skip the extra grip work if your forearms are tired.',
+);
+guide(
+  'pull',
+  'Strict pull-up',
+  'Take an overhand grip on a secure bar, hands about shoulder-width. Start in a comfortable long-arm hang.',
+  'Initiate from the shoulders, drive the elbows down and lift the chin clear without craning. Lower smoothly to the start.',
+  'Keep the legs quiet. Use assistance when the next rep would require kicking.',
+);
+guide(
+  'fast',
+  'Explosive pull-up',
+  'Start from a still active hang. Choose assistance that lets you accelerate smoothly.',
+  'Pull quickly by driving elbows down and back. Lift as high as you can with control, then lower and reset before repeating.',
+  'End the set when height or speed drops. Keep the swing small.',
+);
+guide(
+  'chest',
+  'Chest-to-bar pull-up',
+  'Begin from a still hang with hands just wider than shoulders. Brace lightly.',
+  'Pull the upper chest toward the bar, drawing the elbows down and back. Lower under control to long arms.',
+  'Keep the neck neutral. Use band or foot assistance to practise the full path.',
+);
+guide(
+  'weighted',
+  'Weighted pull-up',
+  'Fix a secure backpack or belt load close to the body and step into position at a fixed bar.',
+  'Perform a strict pull-up from a still hang. Lower to the same starting depth and settle the load before the next rep.',
+  'Use a load that lets you keep the legs still and finish each rep cleanly.',
+);
+guide(
+  'uneven',
+  'Towel-offset pull-up',
+  'Drape a strong towel over the bar. Hold the bar in one hand and the towel close to bar height in the other.',
+  'Pull toward the bar hand while the towel arm assists. Lower slowly and repeat on the other side.',
+  'Start with plenty of help. Keep your chest facing the bar.',
+);
+guide(
+  'archerRow',
+  'Archer row',
+  'Use a secure low bar, feet planted and hands wide. Keep knees bent to make the exercise easier.',
+  'Row your chest toward one hand as the other arm straightens. Lower with control and alternate sides.',
+  'Keep your hips square. Move the feet closer if your trunk rotates.',
+);
+guide(
+  'archerPull',
+  'Archer pull-up',
+  'Use a high bar with a wide grip. Begin with enough foot or band assistance to control the movement.',
+  'Pull your chest toward one hand as the other elbow opens. Lower to a still hang before changing sides.',
+  'Stay within a shoulder range you can control. Use offset pulling as an easier option.',
+);
+guide(
+  'typewriter',
+  'Typewriter pull-up',
+  'From a wide grip, use assistance to bring your chest near bar height.',
+  'Stay high while slowly shifting your chest from one hand toward the other. Lower and reset when your chin begins to drop.',
+  'Keep the movement smooth. Work on assisted archer pulls first if you cannot hold the height.',
+);
+guide(
+  'lever',
+  'Tuck front-lever hold',
+  'Start in a controlled hang and draw both knees tightly toward your chest.',
+  'With straight arms press down against the bar and lift your hips toward shoulder height. Hold, then lower slowly.',
+  'Keep your back compact and use a smaller angle or assistance if the hips drop.',
+);
+guide(
+  'leverRow',
+  'Tuck front-lever row',
+  'Begin from an assisted or controlled tuck lever with knees close and hips lifted.',
+  'Bend both elbows and bring your torso toward the bar. Lower to long arms without letting your hips swing.',
+  'Keep the tuck small enough to maintain trunk position throughout.',
+);
+guide(
+  'advLever',
+  'Advanced tuck hold',
+  'Start from a stable tuck lever on a fixed bar.',
+  'Ease your knees a little farther from your chest while keeping your hips at shoulder height. Hold and return to the tuck before lowering.',
+  'Open the hips only as far as you can maintain the same back position.',
+);
+guide(
+  'knees',
+  'Hanging knee raise',
+  'Begin in an active hang with bent knees and your body still.',
+  'Exhale and bring both knees toward your chest, gently curling the pelvis up. Lower slowly to a quiet hang.',
+  'Pause between reps to prevent swinging. Use a smaller lift if the leg is irritated.',
+);
+guide(
+  'push',
+  'Push-up',
+  'Place hands just wider than shoulders, body in one line from head to heels. Elevate the hands for an easier angle.',
+  'Bend elbows diagonally back to lower your chest between the hands. Press the floor away to return.',
+  'Move hips and shoulders together. Keep the ribs from flaring.',
+);
+guide(
+  'pseudo',
+  'Pseudo-planche push-up',
+  'Set up in a push-up with palms slightly turned out if comfortable. Shift your shoulders a little forward of the wrists.',
+  'Maintain the small forward lean as you lower and press up. Begin with an incline or a modest lean.',
+  'Reduce the lean for wrist discomfort or if the hips sag.',
+);
+guide(
+  'row',
+  'Inverted row',
+  'Use a fixed low bar that can support your weight. Grip the bar and walk your feet forward until your body leans back.',
+  'Pull your lower chest toward the bar, pause and straighten the arms slowly. Bend the knees for an easier angle.',
+  'Move as one line from shoulders to knees or heels.',
+);
+guide(
+  'packRow',
+  'One-arm backpack row',
+  'Support one hand on a solid bench and hinge forward. Grip a securely closed backpack by a strong handle.',
+  'Pull the bag toward your hip, pause and lower it until your arm is long. Change sides after the set.',
+  'Keep the chest facing down. Reduce load if you need to rotate.',
+);
+guide(
+  'face',
+  'Band face pull',
+  'Anchor a band securely around face height. Step back with arms extended and feet staggered.',
+  'Pull the band toward your forehead, separating the hands and bringing the elbows out. Return under control.',
+  'Keep the ribs down and check the anchor and band before loading.',
+);
+guide(
+  'towelRow',
+  'Towel high row',
+  'Loop a strong towel around a fixed, load-bearing bar. Hold both ends and lean back slightly with feet planted.',
+  'Draw your hands toward your cheeks with elbows out, then slowly extend your arms. Stand more upright for less resistance.',
+  'Test the anchor first and keep head, ribs and hips in one line.',
+);
+guide(
+  'dips',
+  'Parallel-bar dip',
+  'Support yourself on fixed parallel bars with arms long. Use foot or band assistance as needed.',
+  'Bend the elbows and lower through your comfortable shoulder range. Press down on both bars to return to support.',
+  'Use a depth you can reverse without a bounce or shoulder pinch.',
+);
+guide(
+  'straightDip',
+  'Straight-bar dip',
+  'Use a stable step to begin above a fixed straight bar. Hands sit just outside hip width.',
+  'Lean the chest slightly over the bar and bend the elbows to lower. Press the bar down to return to support.',
+  'Keep the bar close. Practise on a low bar with foot support first.',
+);
+guide(
+  'support',
+  'Straight-bar support hold',
+  'From a secure step, take a top support on a fixed bar with hands outside your hips.',
+  'Press the bar down, straighten the arms and hold with the chest tall. Step down to finish.',
+  'Keep your shoulders away from your ears and the bar close to your hips.',
+);
+guide(
+  'swing',
+  'Arch-to-hollow swing',
+  'Hang with straight arms and your body still. Engage the shoulders gently.',
+  'Let the chest move slightly forward into a small arch, then press the bar down and bring the ribs back into a hollow shape.',
+  'Start the motion at the shoulders. Keep both legs together and the swing compact.',
+);
+guide(
+  'russian',
+  'Assisted Russian dip transition',
+  'Use parallel bars that support the forearms and keep a stable foot support within reach.',
+  'From a supported dip, shift back gently onto the forearms. Use the legs to help shift shoulders forward over the hands and press up.',
+  'Keep pressure controlled at the elbows. Practise only the portion you can reverse smoothly.',
+);
+guide(
+  'negative',
+  'Bar muscle-up negative',
+  'Step into a top support on a low fixed bar with a stable platform under your feet.',
+  'Lower into a straight-bar dip, keeping the bar close. Rotate both wrists under together as you control the descent into a hang.',
+  'Use your feet through the turnover if you cannot lower evenly. Avoid dropping through it.',
+);
+guide(
+  'jump',
+  'Jumping bar muscle-up',
+  'Stand beneath a low fixed bar with feet grounded and space above it. Begin with bent knees and an overhand grip.',
+  'Use a small jump and high pull to bring the chest over the bar. Turn both elbows over together, press to support and step down.',
+  'Use just enough leg help for a smooth turnover on both sides.',
+);
+guide(
+  'bandMU',
+  'Band-assisted bar muscle-up',
+  'Use a secure bar with headroom, an intact assistance band and a stable step for entry and exit.',
+  'From a controlled assisted hang, pull high and close. Bring the chest over the bar, turn both elbows together and press to support.',
+  'Control the stretched band on exit. Use a low-bar jumping version if setup is unfamiliar.',
+);
+guide(
+  'strictMU',
+  'Strict bar muscle-up attempt',
+  'Begin rested in a still overhand hang on a fixed bar with clear space above. Brace in a small hollow shape.',
+  'Pull the bar toward the lower chest and bring both shoulders over it. Roll both wrists over together, then press to straight arms.',
+  'End the attempt if one elbow leads or pulling height drops. Recover fully before another single.',
+);
+guide(
+  'curl',
+  'Sliding hamstring curl',
+  'Lie on your back with heels on sliders or a towel on a smooth floor. Bend your knees and lift the hips into a low bridge.',
+  'Slide the heels away slowly, then pull them back underneath you. Reduce the distance if the hips drop.',
+  'Start with both legs. Stop if it reproduces symptoms down the leg.',
+);
+guide(
+  'side',
+  'Side plank',
+  'Lie on your side with elbow below shoulder. Stack the feet, or bend the knees for a shorter lever.',
+  'Push the forearm into the floor and lift the hips until torso and legs form a line. Breathe steadily and lower gently.',
+  'Keep your chest facing forward and your shoulder away from your ear.',
+);
+guide(
+  'split',
+  'Rear-foot-elevated split squat',
+  'Place the rear foot on a low, stable bench. Step far enough forward to balance on the front foot.',
+  'Lower the rear knee toward the floor as the front knee bends. Push through the whole front foot to stand.',
+  'Use support for balance and reduce depth if your pelvis turns.',
+);
+guide(
+  'step',
+  'Step-up',
+  'Choose a stable step low enough to put your whole foot on it. Use a rail if helpful.',
+  'Lean slightly forward and drive through the top foot to stand. Lower with the same leg controlling the descent.',
+  'Keep the knee in line with the toes and push minimally from the trailing foot.',
+);
+guide(
+  'carry',
+  'Loaded backpack carry',
+  'Secure a manageable load inside a backpack and wear both straps snugly. Choose clear level ground.',
+  'Walk slowly with an even stride, ribs comfortably over the pelvis. Set the bag down between lengths.',
+  'Pick a load you can carry without leaning back or shortening one side.',
+);
+guide(
+  'squatJump',
+  'Squat jump',
+  'Stand on level ground with clear space overhead and feet about shoulder-width.',
+  'Lower into a shallow squat, jump vertically and land softly on both feet. Pause to regain balance before repeating.',
+  'Keep the knees tracking over your toes. End the set as landings become heavy.',
+);
+guide(
+  'lsit',
+  'Tuck L-sit',
+  'Use stable parallel supports. Start with straight arms and feet lightly on the floor.',
+  'Press the supports down and draw your knees toward your chest. Hold the tuck, then lower your feet slowly.',
+  'Use one foot for assistance if the shoulders shrug or the elbows bend.',
+);
+guide(
+  'heelSlide',
+  'Supine heel slide',
+  'Lie on your back with knees bent and heels on a smooth surface. Feel both front hip bones with your fingertips.',
+  'Exhale gently and slide one heel away, leaving it on the floor. Slide back and alternate sides. Start with a short reach and breathe normally.',
+  'Keep the pelvis quiet. Turn around before your back arches or leg symptoms appear.',
+);
+guide(
+  'bridgeMarch',
+  'Bridge march',
+  'Start with both feet flat and lift into a low, comfortable bridge. Keep fingertips on your hip bones.',
+  'Shift weight to one foot and lift the opposite heel, then the whole foot a few centimetres if comfortable. Set it down softly and alternate.',
+  'Keep both hip bones level. Use a smaller lift or stay with a two-foot bridge if your pelvis drops or your leg symptoms increase.',
+);
+guide(
+  'pauseChest',
+  'Paused chest-to-bar pull-up',
+  'Use a secure bar with headroom. Choose this variation once you can touch the upper chest to the bar for several strict reps. Use a band or foot support for an easier version.',
+  'From a still hang, pull the upper chest toward the bar. Hold for one second without lifting your chin, then lower to long arms. Reset between reps.',
+  'Use the same touch point each time. Finish when you lose the pause or need a kick. Record the clean reps and assistance used.',
+);
+guide(
+  'pauseDip',
+  'Paused parallel-bar dip',
+  'Use fixed parallel bars. Choose this when you can do eight smooth, comfortable dips. Keep a foot support available to unload.',
+  'Lower for about two seconds. Pause for one second at a comfortable depth with the shoulders steady, then press back to straight arms.',
+  'Use a depth you can hold without a shoulder pinch. Return to ordinary or assisted dips if you rock forward to leave the bottom.',
+);
+guide(
+  'leanPush',
+  'Feet-elevated pseudo-planche push-up',
+  'Choose this after eight clean floor pseudo-planche push-ups with a small lean. Place your feet on a low, stable step and spread your hands on the floor.',
+  'Shift your shoulders slightly ahead of your wrists. Lower chest and hips together, then press back up with the same lean. Start with a very low step.',
+  'Stop if the wrists hurt or your back sags. Reduce the lean or put your feet on the floor. Record the step height so you can repeat it.',
+);
+guide(
+  'march',
+  'March in place',
+  'Stand with feet hip-width apart and leave space to swing your arms.',
+  'Lift one knee at a time and swing the opposite arm. Start small and gradually settle into a steady rhythm.',
+  'Land quietly and choose a knee height that feels comfortable.',
+);
+guide(
+  'squat',
+  'Bodyweight squat',
+  'Stand with feet around shoulder-width. Turn the toes out a little if that feels natural.',
+  'Reach the arms forward as you bend your knees and sit down between your hips. Press through both feet to stand.',
+  'Keep heels grounded. Start with a shallow squat and use a depth you can reverse smoothly.',
+);
+guide(
+  'reverseLunge',
+  'Reverse lunge',
+  'Stand with feet hip-width and hands near your hips. Leave a clear step behind you.',
+  'Step one foot back, bend both knees and lower toward the floor. Push through the front foot to stand. Alternate legs.',
+  'Keep the front heel grounded. Use a smaller step and depth, or replace this slot with the bodyweight squat.',
+);
+const ex = (id, dose, extra = {}) => ({ id, dose, ...extra });
+const group = (name, purpose, items, extra = {}) => ({
+  name,
+  purpose,
+  items,
+  ...extra,
+});
+const morningBlocks = {
+  pelvic: group(
+    'Pelvic control practice',
+    'Use a small, easy range. Feel the pelvis roll during the first drill, then practise keeping it steady as a leg moves. Choose a bridge march only when ten ordinary bridges feel smooth.',
+    [
+      ex('tilt', '6 slow cycles'),
+      ex('heelSlide', '1 × 5 each side'),
+      ex('bridge', '1 × 8–10', { alt: ex('bridgeMarch', '1 × 5 each side') }),
+    ],
+  ),
+  pelvicStretch: group(
+    'Optional hip-flexor stretch',
+    'Use this only if you feel a mild, local stretch at the front of the rear hip. Skip it if the position brings on symptoms down your leg.',
+    [ex('flexor', '1 × 20 sec each side · comfortable range')],
+    { optional: true },
+  ),
+  m1: group(
+    'Warm-up & pelvic control',
+    'Explore both directions of pelvic movement, then practise holding a comfortable middle position as your limbs move.',
+    [
+      ex('cat', '8 slow cycles'),
+      ex('bird', '2 × 5 each side · hold 8 sec'),
+      ex('breath', '6 relaxed exhales'),
+    ],
+  ),
+  m2: group(
+    'Sciatic sliders',
+    'A symptom-specific addition if your physiotherapist has advised it. Follow the version and dose they gave you.',
+    [
+      ex('supSlide', 'Clinician-advised dose'),
+      ex('seatSlide', 'Clinician-advised dose'),
+    ],
+    { optional: true },
+  ),
+  m3: group(
+    'Strength activation',
+    'Use your glutes and trunk to control where your pelvis goes during hip extension and reaching.',
+    [
+      ex('bridge', '2 × 10'),
+      ex('oneBridge', '2 × 6 each side'),
+      ex('hinge', '2 × 6 each side · light'),
+      ex('dead', '2 × 8 each side · lower for 3 sec'),
+    ],
+  ),
+  m4: group(
+    'Loaded mobility',
+    'Move slowly through a lateral squat and a hip hinge. Begin with bodyweight and add a light load only when the range feels easy.',
+    [ex('cossack', '4 each side · slow'), ex('good', '6 controlled reps')],
+  ),
+  m5: group(
+    'Active end-range control',
+    'Use your own muscular effort to move through a comfortable range of hip rotation and flexion.',
+    [
+      ex('switch', '6 each side'),
+      ex('cars', '3 each direction per side'),
+      ex('slr', '2 × 15 sec each side'),
+    ],
+  ),
+  m6: group(
+    'Hip-flexor cool-down',
+    'Finish with a gentle front-of-hip stretch. Moving this block to the evening is also an option on hard training days.',
+    [ex('flexor', '2 × 30 sec each side')],
+  ),
+  mh: group(
+    'Trunk control',
+    'Maintain a steady rib and pelvis position under a little more leverage.',
+    [ex('hollow', '2 × 20–30 sec')],
+  ),
+  mt: group(
+    'Pelvic control reset',
+    'A short floor routine for travel. Practise a gentle tilt, then carry that control into hip extension.',
+    [ex('tilt', '6 slow cycles'), ex('bridge', '1 × 10')],
+  ),
+};
+const routineModes = {
+  full: {
+    label: 'Full routine',
+    time: '25–35 min',
+    desc: 'Build hip mobility and pelvic control with a floor-based routine you can work through at your own pace.',
+    keys: ['m1', 'm3', 'm4', 'm5', 'm6', 'm2'],
+  },
+  rushed: {
+    label: 'Short routine',
+    time: '10–15 min',
+    desc: 'Prioritise hip extension and trunk control on a busy morning. Work through one round when time is tight.',
+    keys: ['m3', 'mh', 'm2'],
+  },
+  pelvic: {
+    label: 'Pelvic control',
+    time: '5–8 min',
+    desc: 'A focused floor session for learning to tip your pelvis and keep it steady during a heel slide or bridge.',
+    keys: ['pelvic', 'pelvicStretch'],
+  },
+  travel: {
+    label: 'Travel reset',
+    time: '3–5 min',
+    desc: 'A no-equipment routine for a hotel room or a transit day. Add the separate bar circuit when you have more time.',
+    keys: ['mt', 'm2'],
+  },
+};
+const travelCircuit = group(
+  'Travel bar circuit',
+  'An optional 20-minute session when a fixed bar is available. Warm up with easy movement and a few assisted pulls, then alternate the three exercises with comfortable rests.',
+  [
+    ex('cardio', 'Easy warm-up · a few minutes'),
+    ex('pull', 'A few easy assisted warm-up reps'),
+    ex('fast', '4 × 3'),
+    ex('pseudo', '4 × 6'),
+    ex('hollow', '3 × 30 sec'),
+  ],
+);
+const climberWarmup = (gymA) =>
+  group(
+    'Warm-up',
+    'Raise your temperature, move the shoulders and ramp gradually toward harder holds.',
+    [
+      ex('cardio', gymA ? '~5 min' : '~4 min', { old: 'w0' }),
+      ex('arms', 'Part of the 3-min mobility warm-up', { old: 'w0' }),
+      ex('wrists', 'Use the rest of the mobility time', { old: 'w0' }),
+      ex('seatSlide', 'Only if prescribed', { optional: true, old: 'w1' }),
+      ex('ramp', gymA ? '~7 min' : '~5 min', { old: 'w2' }),
+    ],
+  );
+const strengthWarmup = group(
+  'Warm-up',
+  'Prepare your shoulders, wrists and grip. Finish with two easy fast pulls before the working sets.',
+  [
+    ex('cardio', '2 min', { old: 'w0' }),
+    ex('arms', 'Share 2 min across the three drills', { old: 'w1' }),
+    ex('pass', 'A few smooth passes', { old: 'w1' }),
+    ex('wrists', 'Both directions', { old: 'w1' }),
+    ex('scap', '2 × 8', { old: 'w2' }),
+    ex('ytw', '2 × 8 sequences', { old: 'w3' }),
+    ex('seatSlide', 'Only if prescribed', { optional: true, old: 'w4' }),
+    ex('fast', '2 easy reps', { old: 'w5' }),
+  ],
+);
+const phases = {
+  1: {
+    name: 'Strength & power',
+    purpose:
+      'Build strict pulling strength, fast pulls and support above the bar. For a challenge, swap one pulling or pressing exercise using its Variation menu. Keep the others at your usual level and advance by the milestones below.',
+    items: [
+      ex('fast', '4 × 3 · rest 2–3 min'),
+      ex('pull', '4 × 4–6 · rest 2–3 min · RPE 8', {
+        keepBaseKey: true,
+        alt: ex('pauseChest', '3 × 2–4 · 1-sec pause · rest 2–3 min'),
+        tip: 'When the top of the range feels clean, slow the lowering phase or add a small secure load.',
+      }),
+      ex('dips', '4 × 6–8 · rest 2 min · RPE 7–8', {
+        keepBaseKey: true,
+        alt: ex('pauseDip', '3 × 3–5 · 1-sec pause · rest 2–3 min'),
+      }),
+      ex('support', '3 × 10–15 sec · rest 90 sec'),
+      ex('pseudo', '3 × 6–8 · rest 90 sec', {
+        keepBaseKey: true,
+        alt: ex('leanPush', '3 × 3–5 · rest 2 min'),
+      }),
+      ex('swing', '3 × 6 · rest 60 sec'),
+    ],
+    exit: [
+      ['b1-pu', '9 strict pull-ups'],
+      ['b1-c2b', '1 chest-to-bar pull-up'],
+      ['b1-dips', '8 full-range dips'],
+      ['b1-pain', 'Pain-free elbows and shoulders during working sets'],
+    ],
+  },
+  2: {
+    name: 'High pull & turnover',
+    purpose:
+      'Develop pulling height and pressing strength in the straight-bar position. Use assistance to keep the transition controlled.',
+    items: [
+      ex('fast', '4 × 3 high pulls · rest 2–3 min · RPE 8', {
+        tip: 'Aim toward the sternum. Pause briefly at the top if you can keep the height.',
+      }),
+      ex('uneven', '4 × 3–4 each side · rest 2–3 min', {
+        loaded: ex('weighted', '4 × 4 · rest 2–3 min · RPE 8'),
+      }),
+      ex('chest', '3 × 3–5 · rest 2 min'),
+      ex('straightDip', '3 × 5–8 · rest 2 min'),
+      ex('russian', '3 × 4 · rest 2 min'),
+      ex('swing', '3 × 8 · rest 60 sec'),
+    ],
+    exit: [
+      ['b2-c2b', '3 chest-to-bar pull-ups'],
+      ['b2-high', 'One explosive pull to sternum height'],
+      ['b2-hold', '10-second straight-bar support hold with a slight lean'],
+    ],
+  },
+  3: {
+    name: 'Transition & attempts',
+    purpose:
+      'Practise rested singles, then train a controlled turnover and maintain the strength you have built.',
+    items: [
+      ex('strictMU', 'Optional · rested singles first', {
+        optional: true,
+        old: null,
+      }),
+      ex('negative', '4–5 singles · lower for 5–8 sec · rest 3 min', {
+        old: 'b30',
+      }),
+      ex('jump', 'A few quality singles · rest 3 min', {
+        old: 'b31',
+        alt: ex('bandMU', 'A few smooth assisted singles'),
+      }),
+      ex('chest', '3 × 3 · pause 1 sec · rest 2–3 min', {
+        old: 'b32',
+        loaded: ex('weighted', '3 × 3 · rest 2–3 min · RPE 8'),
+      }),
+      ex('dips', '3 × 6 · rest 2 min', { old: 'b33' }),
+    ],
+    exit: [['b3-mu', 'First strict bar muscle-up']],
+  },
+};
+function phaseGroup(n) {
+  const phase = phases[n];
+  return group(
+    phase.name,
+    phase.purpose,
+    phase.items.map((row, i) => ({ old: 'b' + n + i, ...row })),
+    { key: 'phase' + n },
+  );
+}
+const repeatDose =
+  '3 sets of 6 · 7 sec on / 3 sec off · 3 min between sets · RPE 6–7';
+const finish = (park) =>
+  group(
+    'Finisher',
+    'Balance the pulling work with light pressing and upper-back work.',
+    [
+      ex('push', '2 × 8', { old: 'f0' }),
+      ex(park ? 'face' : 'towelRow', '2 × 12', { old: 'f1' }),
+    ],
+  );
+const programs = {
+  climbA: {
+    short: 'Climb A',
+    title: 'Limit & hangboard',
+    time: '90 min',
+    type: 'Hard',
+    icon: 'climb',
+    summary:
+      'Use your freshest day for submaximal grip work followed by a few high-quality limit attempts.',
+    groups: () => [
+      climberWarmup(true),
+      group(
+        'Hangboard',
+        'Warm the fingers on easy holds first. Use the timer once for each grip, with full recovery between grip types.',
+        [
+          ex('half', repeatDose, { old: 'm0' }),
+          ex('open', repeatDose, { old: 'm1' }),
+        ],
+        { timer: true },
+      ),
+      group(
+        'Limit session',
+        'Pick a small number of hard problems. Recover fully so each attempt tests movement quality.',
+        [ex('limit', '3–5 problems · 1–3 attempts each', { old: 'm2' })],
+      ),
+      finish(false),
+    ],
+  },
+  strengthA: {
+    short: 'Strength A',
+    title: 'Muscle-up development',
+    time: '60 min',
+    type: 'Hard',
+    icon: 'bar',
+    summary:
+      'Train the bar muscle-up in three phases. Start with the phase that matches your current strength and use the milestones to guide progression.',
+    groups: () => [strengthWarmup, phaseGroup(getBlock())],
+  },
+  move: {
+    short: 'Move',
+    title: 'Walk & mobility',
+    time: '55–65 min',
+    type: 'Recovery',
+    icon: 'walk',
+    summary:
+      'Pair an easy walk with the full morning routine. The mobility checklist is shared with Today, so each movement only needs to be logged once.',
+    groups: () => [
+      group(
+        'Easy movement',
+        'Use a relaxed walk to accumulate gentle activity before the floor work.',
+        [ex('walk', '30 min', { old: 'm0' })],
+      ),
+      ...dailyGroups('full'),
+    ],
+  },
+  climbB: {
+    short: 'Climb B',
+    title: 'Volume & climbing skill',
+    time: '75 min',
+    type: 'Hard',
+    icon: 'climb',
+    summary:
+      'Warm up, then choose one focus for this session. Rotate between projecting, easier volume and deliberate footwork practice across weeks.',
+    groups: () => [climberWarmup(false)],
+    options: [
+      group(
+        'Projecting',
+        'Practise the hardest sequence on one or two problems with full recovery.',
+        [ex('project', '30–45 min · 1–2 problems')],
+      ),
+      group('Volume', 'Accumulate relaxed climbing on easier routes.', [
+        ex('volume', '10–15 easier problems'),
+      ]),
+      group(
+        'Skill',
+        'Choose easy terrain so attention can stay on foot placement, friction and balance.',
+        [
+          ex('feet', 'Practise on an easy route'),
+          ex('sloper', 'Practise on comfortable rounded holds'),
+          ex('slab', 'Practise on a low-angle route'),
+        ],
+      ),
+    ],
+    after: group(
+      'Optional grip work',
+      'Skip extra hangs if your grip is already tired.',
+      [ex('open', 'Up to 2 light hangs', { old: 'm1', optional: true })],
+    ),
+  },
+  strengthB: {
+    short: 'Strength B',
+    title: 'Strength maintenance',
+    time: '45 min',
+    type: 'Light',
+    icon: 'bar',
+    summary:
+      'Keep the main strength patterns familiar while leaving energy for the next hard day. RPE 6–7 means roughly three or four clean reps in reserve.',
+    groups: () => [
+      group(
+        'Warm-up',
+        'Move easily for about five minutes, then begin your working sets.',
+        [
+          ex('cardio', '~4 min', { old: 'w0' }),
+          ex('arms', '~1 min', { old: 'w0' }),
+          ex('seatSlide', 'Only if prescribed', { old: 'w0', optional: true }),
+        ],
+      ),
+      group(
+        'Maintenance circuit',
+        'Work through the list with enough rest to repeat the same form on every set.',
+        [
+          ex('pull', '3 × 4 · RPE 6–7', { old: 'm0' }),
+          ex('push', '3 × 10–15 · RPE 7', {
+            old: 'm1',
+            tip: 'When every set of 15 is comfortable, add a resistance band or a secure backpack.',
+          }),
+          ex('row', '3 × 8–12 · RPE 7', {
+            old: 'm2',
+            loaded: ex('row', '3 × 8 · RPE 7', {
+              alt: ex('packRow', '3 × 8 each side · RPE 7'),
+            }),
+          }),
+          ex('hinge', '3 × 6 each side · RPE 7', {
+            old: 'm3',
+            tip: 'Stand on a band and hold the ends. Take about three seconds to lower.',
+            loaded: ex('hinge', '3 × 6 each side · RPE 7', {
+              tip: 'Hold a securely closed backpack close to the stance leg as you hinge.',
+            }),
+          }),
+          ex('curl', '2 × 8 · RPE 7', { old: 'm4' }),
+          ex('side', '2 × 30 sec each side', { old: 'm5' }),
+          ex('ytw', '2 × 10 · light', {
+            old: 'm6',
+            alt: ex('rotate', '2 × 10 each side · light'),
+          }),
+        ],
+      ),
+    ],
+  },
+};
+const homeWorkout = {
+  short: 'At home',
+  title: 'Full-body floor workout',
+  time: '20–25 min',
+  type: 'Moderate',
+  icon: 'home',
+  summary:
+    'A quiet bodyweight session for a space about the length of your body. Warm up, work through two rounds, then finish with an easy cool-down.',
+  groups: () => [
+    group(
+      'Warm-up',
+      'Move at an easy pace for one round.',
+      [
+        ex('march', '90 sec'),
+        ex('arms', '20 sec in each direction'),
+        ex('cat', '5 slow cycles'),
+      ],
+      { daily: 'home-warm', key: 'home-warm' },
+    ),
+    group(
+      'Strength circuit',
+      'Do each exercise once, rest about 30–60 seconds as needed, then repeat for a second round. Tick each card after its final set. Use one round for a shorter day.',
+      [
+        ex('reverseLunge', '6 each side per round', {
+          alt: ex('squat', '8–12 per round'),
+        }),
+        ex('push', '5–10 per round', {
+          tip: 'For an easier floor version, lower both knees and keep a straight line from knees to shoulders.',
+        }),
+        ex('bridge', '10–12 per round'),
+        ex('ytw', '4 slow Y–T–W sequences per round'),
+        ex('dead', '5 each side per round'),
+      ],
+      { daily: 'home-strength', key: 'home-strength' },
+    ),
+    group(
+      'Cool-down',
+      'Finish with relaxed, comfortable movement. Leave out a stretch that brings on symptoms down your leg.',
+      [
+        ex('march', '1 min · easy'),
+        ex('flexor', '20 sec each side · optional', { optional: true }),
+      ],
+      { daily: 'home-cool', key: 'home-cool' },
+    ),
+  ],
+};
+const parkPrograms = {
+  climbA: {
+    short: 'Park A',
+    title: 'Limit pulling & grip',
+    time: '75 min',
+    type: 'Hard',
+    icon: 'bar',
+    summary:
+      'Use a fixed bar, a towel and a band for grip, asymmetric pulling and body tension. Pick one suitable variation in each strength ladder.',
+    groups: () => [
+      group(
+        'Warm-up',
+        'Raise your temperature, loosen the wrists and build grip demand gradually.',
+        [
+          ex('cardio', 'Easy jog or walk · ~5 min', { old: 'w0' }),
+          ex('arms', 'Part of a 3-min mobility warm-up', { old: 'w0' }),
+          ex('wrists', 'Finish the mobility warm-up', { old: 'w0' }),
+          ex('seatSlide', 'Only if prescribed', { old: 'w1', optional: true }),
+          ex('scap', '2 × 8', { old: 'w2' }),
+          ex('barHang', '2 × 15 sec · easy', { old: 'w2' }),
+        ],
+      ),
+      group(
+        'Grip work',
+        'Use the repeater clock for towel hangs. Add the second hold only if your grip is fresh.',
+        [
+          ex('towel', repeatDose, { old: 'm0' }),
+          ex('offsetHang', '2 × 15–25 sec per side · rest 2 min', {
+            old: 'm1',
+            optional: true,
+            loaded: ex('loadedHang', '2 × 20–30 sec · rest 2 min'),
+          }),
+        ],
+        { timer: true },
+      ),
+      group(
+        'Asymmetric pulling',
+        'Pick one level you can repeat without twisting or grinding.',
+        [
+          ex('archerRow', '4 × 3–5 each side · rest 2–3 min', {
+            old: 'm2',
+            alternatives: [
+              ex('uneven', '4 × 3–5 each side'),
+              ex('archerPull', '4 × 3–5 each side · advanced'),
+              ex('typewriter', '4 × 3–5 controlled shifts per side · advanced'),
+            ],
+          }),
+        ],
+      ),
+      group(
+        'Body tension',
+        'Choose one lever variation and finish with controlled knee raises.',
+        [
+          ex('lever', '3 × 8–12 sec · rest 2 min', {
+            old: 'm3',
+            alternatives: [
+              ex('leverRow', '3 × 5 · rest 2 min'),
+              ex('advLever', '3 × 8–12 sec · rest 2 min'),
+            ],
+          }),
+          ex('knees', '3 × 8 · rest 90 sec', { old: 'm4' }),
+        ],
+      ),
+      finish(true),
+    ],
+  },
+  climbB: {
+    short: 'Park B',
+    title: 'Volume & park skills',
+    time: '60 min',
+    type: 'Moderate',
+    icon: 'bar',
+    summary:
+      'Choose one circuit for the day and keep the effort around RPE 7 or below. Use the warm-up to find comfortable bar heights and ranges.',
+    groups: () => [
+      group(
+        'Warm-up',
+        'Spend about seven minutes on easy movement, then do one light set of each bar exercise.',
+        [
+          ex('cardio', '~5 min', { old: 'w0' }),
+          ex('arms', '~2 min', { old: 'w0' }),
+          ex('seatSlide', 'Only if prescribed', { old: 'w1', optional: true }),
+          ex('pull', '1 light set', { old: 'w2' }),
+          ex('dips', '1 light set', { old: 'w2' }),
+          ex('row', '1 light set', { old: 'w2' }),
+        ],
+      ),
+    ],
+    options: [
+      group(
+        'Volume circuit',
+        'Complete 4–5 rounds. Rest two minutes between rounds and tick each exercise after its final round.',
+        [
+          ex('pull', '6 per round'),
+          ex('dips', '8 per round'),
+          ex('row', '8 per round'),
+          ex('push', '10 per round'),
+        ],
+      ),
+      group(
+        'Bar skills',
+        'Practise brief holds and small sets of smooth technique reps. Rest enough to start each attempt fresh.',
+        [
+          ex('support', 'Short controlled holds'),
+          ex('swing', 'Small controlled swings'),
+          ex('bandMU', 'Assisted technique singles'),
+          ex('lsit', 'Brief holds with steady shoulders'),
+        ],
+      ),
+      group(
+        'Legs',
+        'Use a stable bench and work one side at a time. Finish with soft jumps or a loaded carry according to your equipment.',
+        [
+          ex('split', '3 × 8 each side'),
+          ex('step', '3 × 8 each side'),
+          ex('squatJump', '3 × 5', {
+            loaded: ex('carry', 'Short controlled lengths with recovery'),
+          }),
+        ],
+      ),
+    ],
+    after: group(
+      'Optional grip work',
+      'Keep extra grip work light after the circuit.',
+      [ex('towel', 'Up to 2 light holds', { old: 'm1', optional: true })],
+    ),
+  },
+};
+const order = ['climbA', 'strengthA', 'move', 'climbB', 'strengthB'];
+function dailyGroups(mode) {
+  return routineModes[mode].keys.map((k) => ({
+    ...morningBlocks[k],
+    daily: k,
+    key: k,
+  }));
+}
+function program(key) {
+  if (key === 'atHome') return homeWorkout;
+  return (getMode() === 'park' && parkPrograms[key]) || programs[key];
+}
+const spacing = [
+  'Put Climb A or Park A on your freshest day, often after a rest day.',
+  'Leave at least two days between Strength A and Strength B.',
+  'Schedule Strength A away from the day before Climb A or Park A.',
+  'Use two rest days across the week. Avoid three consecutive hard days.',
+  'On a tired week, trim Strength B first, then reduce the second climbing or park session.',
+];
+const root = document.querySelector('#root');
+const embedded = window.parent !== window;
+if(embedded)document.documentElement.classList.add('embedded');
+const pageNames = {
+  home: 'Today',
+  week: 'Weekly plan',
+  progress: 'Progress',
+  info: 'Field guide',
+};
+const paths = {
+  home: 'M3 11l9-8 9 8 M5 10v10h5v-6h4v6h5V10',
+  week: 'M4 5h16v15H4z M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2',
+  progress: 'M3 20h18M5 16l5-6 4 3 6-9',
+  info: 'M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14',
+  climb: 'M2 19l7-12 4 7 3-5 6 10zM7 11l2 2 2-2',
+  bar: 'M3 8v8m3-11v14m0-7h12m0-7v14m3-11v8',
+  walk: 'M14 4h.1M11 8l3 2 4 1m-4-1-2 5 5 5m-5-5-4 5m3-11-3 4H5',
+  mobility: 'M3 14c3 0 3-6 6-6s3 8 6 8 3-6 6-6',
+  clock: 'M12 3a9 9 0 1 0 .1 0M12 7v5l3 2',
+  list: 'M9 6h12M9 12h12M9 18h12M3 6h.1M3 12h.1M3 18h.1',
+  sun: 'M12 8a4 4 0 1 0 .1 0M12 2v2m0 16v2M2 12h2m16 0h2M4.5 4.5l1.5 1.5m12 12 1.5 1.5M4.5 19.5L6 18M18 6l1.5-1.5',
+  sliders: 'M3 7h8m5 0h5M3 17h3m5 0h10M11 4v6m-5 4v6',
+  arrow: 'M5 12h14m-5-5 5 5-5 5',
+  stack: 'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+  focus: 'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M9 12h6',
+  check: 'M4 12l5 5L20 6',
+  pin: 'M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 7a2 2 0 1 0 .1 0',
+};
+const icon = (k) =>
+  '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="' +
+  paths[k] +
+  '"/></svg>';
+const logo =
+  '<svg class="mark" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#243b2c"/><path d="M5 29 18 9l4 6-9 14zm12 0 9-14 9 14h-6l-3-5-3 5z" fill="#d9eda9"/></svg>';
+const esc = (s) =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
+  );
+function landscape() {
+  // Cross-sections of a mountain ridge, drawn back to front like a field-map engraving.
+  const peaks = [
+    [0.16, 0.5, 0.13, 0.8],
+    [0.37, 0.55, 0.115, 0.95],
+    [0.58, 0.48, 0.21, 0.65],
+    [0.74, 0.61, 0.12, 1.15],
+    [0.93, 0.48, 0.16, 0.75],
+  ];
+  let lines = '';
+  for (let z = 0; z <= 41; z++) {
+    const depth = z / 41,
+      pts = [];
+    for (let i = 0; i <= 120; i++) {
+      const x = i / 120;
+      let height = 0;
+      for (const [cx, cz, w, h] of peaks) {
+        const dx = (x - cx + (depth - cz) * 0.12) / w,
+          dz = (depth - cz) * 1.7;
+        height = Math.max(height, h * Math.max(0, 1 - Math.hypot(dx, dz)));
+      }
+      const ridges =
+        0.06 * Math.sin(37 * x + 3 * depth) +
+        0.038 * Math.sin(79 * x - 9 * depth) +
+        0.017 * Math.sin(143 * x + 3 * depth);
+      const y =
+        113 +
+        depth * 146 -
+        112 * height * (1 + 3 * ridges) -
+        14 * Math.sin(x * 11 + depth * 3) * (1 - depth);
+      pts.push((i * 4.4).toFixed(1) + ',' + y.toFixed(1));
+    }
+    lines +=
+      '<path d="M' +
+      pts.join(' L') +
+      ' L528,280 L0,280Z" fill="#293e30"/><polyline points="' +
+      pts.join(' ') +
+      '" fill="none" stroke="' +
+      (z % 5 ? '#91a573' : '#c3d599') +
+      '" stroke-opacity="' +
+      (0.38 + 0.45 * depth) +
+      '" stroke-width="' +
+      (z % 5 ? 0.73 : 1.04) +
+      '"/>';
+  }
+  return (
+    '<svg class="land" aria-hidden="true" viewBox="0 0 528 250" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#93ac7c" opacity=".18"/></pattern></defs><rect width="528" height="250" fill="url(#grid)"/><circle cx="385" cy="68" r="36" fill="#cfdfa1"/>' +
+    lines +
+    '</svg>'
+  );
+}
+const art = landscape();
+function dateKey(d = new Date()) {
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+function weekKey(d = new Date()) {
+  const utc = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  utc.setUTCDate(utc.getUTCDate() + 4 - (utc.getUTCDay() || 7));
+  const y = utc.getUTCFullYear(),
+    n = Math.ceil(((utc - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
+  return y + '-W' + String(n).padStart(2, '0');
+}
+function weekDates() {
+  const start = new Date();
+  start.setHours(12, 0, 0, 0);
+  start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(start);
+    d.setDate(d.getDate() + i);
+    return dateKey(d);
+  });
+}
+const load = (k, def) => {
+  try {
+    return JSON.parse(localStorage.getItem('tracker-v3-' + k)) ?? def;
+  } catch {
+    return def;
+  }
+};
+let storageFailed = false;
+const memory = new Map();
+function read(k, def) {
+  return memory.has(k) ? memory.get(k) : load(k, def);
+}
+function save(k, v) {
+  try {
+    localStorage.setItem('tracker-v3-' + k, JSON.stringify(v));
+    memory.delete(k);
+  } catch {
+    memory.set(k, v);
+    storageFailed = true;
+  }
+}
+const getDay = (d = dateKey()) => read('day-' + d, {});
+const getWeek = () => read('week-' + weekKey(), { sessions: {}, checks: {} });
+const getMode = () => read('loc', 'climb');
+const getBlock = () => String(read('block', '1'));
+const gear = () => read('wt', 'bw');
+function route() {
+  const [type, key] = location.hash.slice(1).split('/');
+  return type === 'session' && (order.includes(key) || key === 'atHome')
+    ? { page: 'week', key }
+    : { page: Object.hasOwn(pageNames, type) ? type : 'home' };
+}
+let settingsOpen = false;
+function nav(page) {
+  const deskSetting = (id, label, val, opts) =>
+    '<label>' +
+    label +
+    '<select id="' +
+    id +
+    '">' +
+    opts
+      .map(
+        ([k, t]) =>
+          '<option value="' +
+          k +
+          '" ' +
+          (val === k ? 'selected' : '') +
+          '>' +
+          t +
+          '</option>',
+      )
+      .join('') +
+    '</select></label>';
+  return (
+    '<aside class="rail"><a class="brand" href="#home" aria-label="Ascent home">' +
+    logo +
+    'ASCENT</a><nav aria-label="Main navigation">' +
+    Object.keys(pageNames)
+      .map(
+        (k) =>
+          '<a href="#' +
+          k +
+          '" ' +
+          (page === k ? 'class="active" aria-current="page"' : '') +
+          '>' +
+          icon(k) +
+          pageNames[k] +
+          '</a>',
+      )
+      .join('') +
+    '</nav><button class="mobile-config" data-act="settings" aria-label="Training settings" aria-expanded="' +
+    settingsOpen +
+    '">' +
+    icon('sliders') +
+    '</button><div class="settings-wrap ' +
+    (settingsOpen ? 'open' : '') +
+    '"><div class="rail-bottom">' +
+    deskSetting('location', 'Training location', getMode(), [
+      ['climb', 'Climbing gym'],
+      ['park', 'Outdoor park'],
+      ['home', 'At home · no equipment'],
+    ]) +
+    (getMode() === 'home'
+      ? ''
+      : deskSetting('equipment', 'Equipment', gear(), [
+          ['bw', 'Bodyweight + band'],
+          ['kg', 'Added weights'],
+        ])) +
+    deskSetting('scenery', 'Background motion', read('scenery', 'auto'), [
+      ['auto', 'Follow device setting'],
+      ['still', 'Still background'],
+    ]) +
+    '<button data-act="theme">' +
+    icon('sun') +
+    'Use ' +
+    (document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark') +
+    ' theme</button></div></div></aside>'
+  );
+}
+function hero(kicker, title, desc, tags) {
+  return (
+    '<header class="hero">' +
+    art +
+    '<div class="eyebrow">' +
+    icon('climb') +
+    esc(kicker) +
+    '</div><h1>' +
+    esc(title) +
+    '</h1><p>' +
+    esc(desc) +
+    '</p><div class="hero-meta">' +
+    tags.map(([i, t]) => '<span>' + icon(i) + esc(t) + '</span>').join('') +
+    '</div></header>'
+  );
+}
+const meter = (done, total) =>
+  '<div class="meter" role="progressbar" aria-label="Completion" aria-valuemin="0" aria-valuemax="' +
+  total +
+  '" aria-valuenow="' +
+  done +
+  '"><i style="width:' +
+  (total ? (100 * done) / total : 0) +
+  '%"></i></div>';
+const panel = (title, body, extra = '') =>
+  '<section class="panel ' +
+  extra +
+  '"><h2>' +
+  title +
+  '</h2>' +
+  body +
+  '</section>';
+const two = (left, right) =>
+  '<div class="columns"><div>' +
+  left +
+  '</div><aside class="side">' +
+  right +
+  '</aside></div>';
+const list = (items) =>
+  '<ul class="plain-list">' +
+  items.map((x) => '<li>' + x + '</li>').join('') +
+  '</ul>';
+const btn = (a, t, primary = false) =>
+  '<button type="button" class="btn ' +
+  (primary ? 'primary' : '') +
+  '" data-act="' +
+  a +
+  '">' +
+  t +
+  '</button>';
+function modeButtons(values, current, action) {
+  return (
+    '<div class="modes">' +
+    values
+      .map(
+        ([k, t, small]) =>
+          '<button type="button" class="mode" data-act="' +
+          action +
+          '" data-val="' +
+          k +
+          '" aria-pressed="' +
+          (String(current) === String(k)) +
+          '">' +
+          esc(t) +
+          (small ? ' <small>' + esc(small) + '</small>' : '') +
+          '</button>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
+const sourceLinks =
+  '<div class="refs"><a href="https://pubmed.ncbi.nlm.nih.gov/32071772/">Pelvic tilt review (2020)</a><a href="https://pubmed.ncbi.nlm.nih.gov/38834878/">Posture meta-analysis (2024)</a><a href="https://www.southtees.nhs.uk/resources/sciatic-nerve-slider/">NHS slider guide</a></div>';
+const focusNote =
+  'Bridges and dead bugs practise control of the pelvis while your limbs move. The half-kneeling stretch gives you a way to explore hip extension. Track comfortable movement and control over time.';
+function normaliseGroups(groups, sessionKey, day = getDay(), week = getWeek()) {
+  const prefix =
+    sessionKey && getMode() === 'park' && parkPrograms[sessionKey] ? 'p' : '';
+  return groups.map((g, i) => {
+    const gid = g.key || 'group' + i;
+    const rows = g.items.map((raw, j) => {
+      const loaded = gear() === 'kg' && raw.loaded;
+      const base = loaded ? { ...raw, ...raw.loaded } : raw;
+      const variants = [
+        base,
+        ...(base.alternatives || (base.alt ? [base.alt] : [])),
+      ];
+      const slot = g.daily
+        ? 'day/' + g.daily + '/' + raw.id
+        : (sessionKey || 'travel') +
+          '/' +
+          prefix +
+          gid +
+          '/' +
+          j +
+          (raw.loaded ? '/' + gear() : '');
+      const selections = g.daily ? day.variants : week.variants;
+      const selected = Number(selections?.[slot] || 0);
+      const variant = variants[selected] || base;
+      // A new alternative must keep previously logged base sets on the same key.
+      const separateKey =
+        variants.length > 1 && !(raw.keepBaseKey && variant === base);
+      const id = slot + (separateKey ? '/' + variant.id : '');
+      const old = raw.old != null ? sessionKey + '-' + prefix + raw.old : null;
+      const checks = g.daily ? day.steps : week.checks;
+      const checked =
+        checks && Object.hasOwn(checks, id)
+          ? !!checks[id]
+          : g.daily
+            ? !!day[g.daily]
+            : !!(
+                old &&
+                (!raw.keepBaseKey || variant === base) &&
+                week.checks?.[old]
+              );
+      return {
+        ...variant,
+        checked,
+        optional: !!(g.optional || base.optional),
+        track: id,
+        daily: !!g.daily,
+        slot,
+        variants,
+        selected,
+        guide: guides[variant.id],
+      };
+    });
+    return { ...g, anchor: 'block-' + gid, rows };
+  });
+}
+function totals(groups) {
+  const rows = groups.flatMap((g) => g.rows).filter((r) => !r.optional);
+  return { total: rows.length, done: rows.filter((r) => r.checked).length };
+}
+function dayDone(key) {
+  const day = getDay(key),
+    mode = routineModes[day.mode] ? day.mode : 'full';
+  // Interpret the historical block-only format on its original plan.
+  if (!day.steps) {
+    const legacy = {
+      full: ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'],
+      rushed: ['m2', 'm3', 'mh'],
+      travel: ['m2'],
+    };
+    if (
+      legacy[mode] &&
+      (key !== dateKey() || legacy[mode].every((k) => day[k]))
+    )
+      return legacy[mode].every((k) => day[k]);
+  }
+  return [mode, ...(mode === 'full' ? [] : ['full'])].some((m) => {
+    const t = totals(normaliseGroups(dailyGroups(m), null, day, {}));
+    return t.total > 0 && t.done === t.total;
+  });
+}
+function sessionRows() {
+  const w = getWeek();
+  const keys = getMode() === 'home' ? ['atHome'] : [...order, 'atHome'];
+  return keys
+    .map((k) => {
+      const s = program(k);
+      return (
+        '<a class="session-row" href="#session/' +
+        k +
+        '">' +
+        icon(s.icon) +
+        '<span><strong>' +
+        s.short +
+        '</strong><small>' +
+        s.time +
+        ' · ' +
+        s.type +
+        '</small></span><span class="arrow">' +
+        icon(
+          (k === 'atHome' ? getDay().homeWorkoutDone : w.sessions[k])
+            ? 'check'
+            : 'arrow',
+        ) +
+        '</span></a>'
+      );
+    })
+    .join('');
+}
+function indexPanel(groups) {
+  return panel(
+    icon('list') + ' Session outline',
+    groups
+      .map((g) => {
+        const done = g.rows.filter((r) => r.checked).length;
+        return (
+          '<a class="jump" href="#' +
+          g.anchor +
+          '" data-jump="' +
+          g.anchor +
+          '"><b>' +
+          g.name +
+          '</b><span class="fraction">' +
+          done +
+          '/' +
+          g.rows.length +
+          '</span></a>'
+        );
+      })
+      .join(''),
+  );
+}
+function overview(groups, controls = '') {
+  const { done, total } = totals(groups);
+  const next = groups
+    .flatMap((g) => g.rows)
+    .find((r) => !r.optional && !r.checked);
+  const optional = groups.some((g) => g.rows.some((r) => r.optional));
+  return (
+    '<section class="overview"><div class="split"><strong>Session progress</strong><span class="fraction" aria-live="polite">' +
+    done +
+    ' / ' +
+    total +
+    ' exercises</span></div>' +
+    meter(done, total) +
+    (next
+      ? '<a class="next-ex" data-jump="exercise-' +
+        next.track +
+        '" href="#exercise-' +
+        next.track +
+        '">Next exercise · ' +
+        esc(next.guide.title) +
+        ' ' +
+        icon('arrow') +
+        '</a>'
+      : '<p class="next-ex">' + icon('check') + ' Checklist complete</p>') +
+    controls +
+    '<div class="guide-switch"><span>Exercise view</span>' +
+    modeButtons(
+      [
+        ['guide', 'Guided cards'],
+        ['compact', 'Compact checklist'],
+      ],
+      read('card-view', 'guide'),
+      'card-view',
+    ) +
+    '</div>' +
+    (optional
+      ? '<p class="sub">Optional exercises are tracked separately.</p>'
+      : '') +
+    '<label class="mobile-index switcher">Jump to a block <select id="jump-select"><option value="">Session outline</option>' +
+    groups
+      .map((g) => '<option value="' + g.anchor + '">' + g.name + '</option>')
+      .join('') +
+    '</select></label></section>'
+  );
+}
+// Coordinates use the same side-view stage for every movement.
+// Limb strings run from elbow to hand and from knee to foot.
+function pose(head, shoulder, hip, arm, leg, extra = {}) {
+  return { head, shoulder, hip, arm, leg, ...extra };
+}
+const poses = {
+  stand: pose('46,16', '48,26', '49,46', '49,38 47,47', '48,59 47,71', {
+    farLeg: '54,59 56,71',
+  }),
+  march: pose('46,16', '48,26', '49,46', '40,36 36,28', '35,44 35,58', {
+    farArm: '56,34 60,29',
+    farLeg: '54,59 55,71',
+  }),
+  stride: pose('46,16', '48,26', '49,46', '38,35 33,31', '37,58 26,69', {
+    farArm: '57,37 65,34',
+    farLeg: '61,59 70,69',
+  }),
+  squat: pose('41,32', '44,41', '54,52', '32,40 20,39', '37,54 42,71', {
+    farLeg: '64,54 66,71',
+    farArm: '39,37 27,36',
+  }),
+  lunge: pose('39,24', '41,34', '44,51', '37,43 42,47', '28,51 27,71', {
+    farLeg: '63,66 78,70',
+  }),
+  wideStance: pose('47,16', '48,26', '49,45', '35,36 27,33', '35,57 22,69', {
+    farLeg: '66,56 82,69',
+  }),
+  cossack: pose('43,32', '44,41', '46,53', '34,43 27,39', '31,53 23,69', {
+    farLeg: '65,60 86,69',
+  }),
+  hinge: pose('28,41', '37,44', '57,43', '35,54 32,65', '55,57 56,71', {
+    farLeg: '75,44 92,41',
+  }),
+  good: pose('27,35', '36,39', '55,47', '34,48 43,44', '50,59 53,71', {
+    farLeg: '56,60 61,71',
+  }),
+  tallKneel: pose('48,21', '49,31', '50,49', '47,41 48,48', '32,51 31,70', {
+    farLeg: '55,69 73,69',
+  }),
+  hipStretch: pose('42,21', '44,31', '44,49', '38,42 31,48', '27,50 26,70', {
+    farLeg: '54,69 74,69',
+  }),
+  quad: pose('25,37', '35,42', '61,43', '35,56 35,70', '60,67 78,68'),
+  cat: pose('29,48', '35,41', '60,42', '35,55 35,70', '61,67 79,68', {
+    back: 'M35 41Q48 23 60 42',
+  }),
+  bird: pose('25,37', '35,42', '61,42', '23,40 10,39', '60,67 78,68', {
+    farArm: '36,56 35,70',
+    farLeg: '75,40 91,38',
+  }),
+  supine: pose('17,64', '27,65', '54,67', '40,68 50,68', '66,49 78,69'),
+  tilt: pose('17,64', '27,65', '54,65', '38,60 51,62', '66,49 78,69', {
+    mark: 'M55 56Q48 53 46 58',
+  }),
+  wall90: pose('15,64', '25,66', '49,66', '37,68 48,68', '51,46 74,46', {
+    gear: 'wall',
+  }),
+  wallLift: pose('15,64', '25,66', '49,62', '37,68 48,68', '51,46 74,46', {
+    gear: 'wall',
+    mark: 'M28 52Q34 46 42 48',
+  }),
+  bridge: pose('15,64', '25,66', '51,49', '37,69 47,69', '65,44 79,69'),
+  oneBridge: pose('15,64', '25,66', '51,49', '37,69 47,69', '65,44 79,69', {
+    farLeg: '52,30 67,33',
+  }),
+  bridgeMarch: pose('15,64', '25,66', '51,49', '37,69 47,69', '65,44 79,69', {
+    farLeg: '60,34 73,48',
+  }),
+  heelOut: pose('17,64', '27,65', '54,67', '40,68 50,68', '72,63 89,69', {
+    farLeg: '63,48 76,69',
+  }),
+  legsLong: pose('17,64', '27,65', '51,66', '35,68 44,69', '70,66 88,68', {
+    farLeg: '63,49 75,69',
+  }),
+  raised: pose('17,64', '27,65', '51,66', '35,68 44,69', '63,49 74,31', {
+    farLeg: '63,50 76,69',
+  }),
+  deadStart: pose('16,64', '26,65', '52,66', '27,52 26,38', '55,46 73,45', {
+    farArm: '30,52 30,39',
+  }),
+  deadEnd: pose('16,64', '26,65', '52,66', '16,56 5,50', '70,59 88,54', {
+    farArm: '29,52 29,39',
+    farLeg: '55,46 73,45',
+  }),
+  supSlide: pose('16,64', '26,65', '52,66', '38,54 48,47', '48,46 57,27', {
+    farLeg: '64,51 76,69',
+  }),
+  supBent: pose('16,64', '26,65', '52,66', '36,55 47,48', '48,46 67,45', {
+    farLeg: '64,51 76,69',
+  }),
+  seat: pose('44,21', '46,31', '49,49', '48,41 56,47', '64,50 63,70', {
+    gear: 'chair',
+  }),
+  seatOut: pose('43,18', '46,29', '49,49', '48,41 56,47', '66,48 84,46', {
+    gear: 'chair',
+    farLeg: '59,49 60,71',
+  }),
+  floorSit: pose('47,31', '47,40', '48,60', '39,51 34,66', '28,61 38,71', {
+    farArm: '57,52 63,66',
+    farLeg: '63,57 76,65',
+  }),
+  switch: pose('48,31', '48,40', '48,60', '39,51 34,66', '65,61 56,71', {
+    farArm: '57,52 63,66',
+    farLeg: '33,57 21,65',
+  }),
+  circleHip: pose('46,16', '48,26', '49,46', '42,36 37,33', '65,43 68,56', {
+    farLeg: '49,59 49,71',
+    mark: 'M70 38Q82 42 77 51',
+  }),
+  hollow: pose('20,47', '28,52', '49,66', '18,44 8,39', '67,54 85,46'),
+  tuck: pose('24,45', '29,53', '49,66', '39,49 50,45', '43,46 59,47'),
+  armsOut: pose('48,15', '48,26', '49,46', '34,27 20,27', '44,59 42,71', {
+    farArm: '62,27 76,27',
+    farLeg: '53,59 57,71',
+  }),
+  circleArm: pose('48,15', '48,26', '49,46', '35,20 23,16', '44,59 42,71', {
+    farArm: '61,20 73,16',
+    farLeg: '53,59 57,71',
+    mark: 'M19 11C11 13 13 22 19 23',
+  }),
+  wrist: pose('46,16', '48,26', '49,46', '45,38 32,34', '48,59 47,71', {
+    mark: 'M27 27C18 27 19 39 27 39',
+  }),
+  passFront: pose('47,17', '48,27', '49,47', '41,38 38,46', '45,60 43,71', {
+    farArm: '57,38 61,46',
+    gear: 'stickLow',
+  }),
+  passOver: pose('47,17', '48,27', '49,47', '40,17 37,7', '45,60 43,71', {
+    farArm: '56,17 61,7',
+    gear: 'stickHigh',
+  }),
+  proneY: pose('49,28', '49,37', '50,53', '37,24 26,12', '45,63 41,72', {
+    farArm: '61,24 72,12',
+    farLeg: '55,63 59,72',
+    overhead: true,
+  }),
+  proneT: pose('49,28', '49,37', '50,53', '34,36 19,35', '45,63 41,72', {
+    farArm: '64,36 79,35',
+    farLeg: '55,63 59,72',
+    overhead: true,
+  }),
+  proneW: pose('49,28', '49,37', '50,53', '34,46 28,31', '45,63 41,72', {
+    farArm: '64,46 70,31',
+    farLeg: '55,63 59,72',
+    overhead: true,
+  }),
+  rotation: pose('22,58', '32,62', '56,65', '44,62 45,48', '68,63 81,70', {
+    farArm: '21,68 14,67',
+    gear: 'handWeight',
+  }),
+  rotationLow: pose('22,58', '32,62', '56,65', '44,62 54,66', '68,63 81,70', {
+    farArm: '21,68 14,67',
+  }),
+  pushTop: pose('21,37', '30,42', '51,51', '30,56 31,70', '69,60 85,69'),
+  pushLow: pose('18,54', '27,57', '51,62', '40,59 31,70', '68,65 85,69'),
+  leanTop: pose('14,38', '23,44', '48,52', '29,56 34,70', '67,60 85,69'),
+  leanLow: pose('12,53', '21,56', '48,61', '38,58 34,70', '67,65 85,69'),
+  elevated: pose('15,40', '25,44', '49,46', '31,57 35,70', '69,47 86,48', {
+    gear: 'pushStep',
+  }),
+  elevatedLow: pose('12,54', '22,56', '48,54', '39,56 35,70', '68,52 86,48', {
+    gear: 'pushStep',
+  }),
+  side: pose('20,41', '29,47', '54,56', '25,69 12,69', '70,62 88,69', {
+    farArm: '41,44 48,51',
+  }),
+  slideOut: pose('15,64', '25,66', '51,56', '37,69 47,69', '69,61 87,68', {
+    gear: 'slider',
+  }),
+  splitTop: pose('38,17', '40,27', '43,47', '38,38 43,42', '34,58 30,71', {
+    farLeg: '60,57 78,51',
+    gear: 'stepRight',
+  }),
+  splitBottom: pose('37,28', '39,38', '42,56', '37,46 42,50', '27,54 29,71', {
+    farLeg: '57,66 78,51',
+    gear: 'stepRight',
+  }),
+  stepLow: pose('35,21', '37,31', '40,49', '37,41 42,46', '55,39 64,50', {
+    farLeg: '36,60 31,71',
+    gear: 'stepWide',
+  }),
+  stepHigh: pose('62,8', '63,18', '63,33', '57,27 52,25', '63,42 64,50', {
+    farLeg: '47,33 47,46',
+    gear: 'stepWide',
+  }),
+  jumpUp: pose('46,9', '48,19', '49,37', '39,10 36,3', '47,49 45,60', {
+    farArm: '58,11 63,4',
+    farLeg: '55,48 59,59',
+  }),
+  hang: pose('48,28', '48,37', '49,53', '42,25 38,12', '46,63 44,72', {
+    farArm: '55,25 61,12',
+    farLeg: '54,63 56,72',
+    gear: 'bar',
+  }),
+  activeHang: pose('48,25', '48,34', '49,50', '42,23 38,12', '46,60 44,69', {
+    farArm: '55,23 61,12',
+    farLeg: '54,60 56,69',
+    gear: 'bar',
+  }),
+  chinBar: pose('48,8', '48,18', '49,36', '35,28 38,12', '46,50 43,60', {
+    farArm: '63,28 61,12',
+    farLeg: '54,50 55,60',
+    gear: 'bar',
+  }),
+  chestBar: pose('48,6', '48,14', '50,33', '34,27 38,12', '47,47 44,59', {
+    farArm: '63,27 61,12',
+    farLeg: '54,47 57,59',
+    gear: 'bar',
+  }),
+  hangKnees: pose('48,28', '48,37', '49,53', '42,25 38,12', '34,48 31,60', {
+    farArm: '55,25 61,12',
+    farLeg: '39,49 37,61',
+    gear: 'bar',
+  }),
+  archHang: pose('44,27', '42,36', '50,52', '40,24 38,12', '60,61 65,71', {
+    farArm: '50,24 61,12',
+    gear: 'bar',
+  }),
+  hollowHang: pose('49,27', '49,36', '46,53', '43,24 38,12', '39,63 32,71', {
+    farArm: '55,24 61,12',
+    gear: 'bar',
+  }),
+  towelHang: pose('48,32', '48,41', '49,55', '44,30 41,22', '44,65 42,72', {
+    farArm: '53,30 56,22',
+    farLeg: '54,65 57,72',
+    gear: 'towel',
+  }),
+  offsetHang: pose('51,28', '50,36', '51,52', '44,29 40,24', '46,62 42,71', {
+    farArm: '56,24 62,12',
+    gear: 'offset',
+  }),
+  offsetTop: pose('56,9', '55,18', '54,37', '44,33 40,24', '48,51 46,61', {
+    farArm: '65,28 62,12',
+    gear: 'offset',
+  }),
+  wideHang: pose('49,28', '49,36', '49,53', '35,25 23,16', '46,65 44,72', {
+    farArm: '64,26 78,16',
+    gear: 'wideBar',
+  }),
+  archer: pose('31,11', '32,20', '39,39', '21,30 23,16', '38,55 34,66', {
+    farArm: '57,18 78,16',
+    gear: 'wideBar',
+  }),
+  typeRight: pose('70,11', '69,20', '62,39', '46,19 23,16', '62,55 67,66', {
+    farArm: '81,30 78,16',
+    gear: 'wideBar',
+  }),
+  lever: pose('68,30', '60,36', '40,37', '64,24 68,12', '44,24 54,32', {
+    gear: 'leverBar',
+  }),
+  leverLong: pose('68,30', '60,36', '38,37', '64,24 68,12', '31,24 45,27', {
+    gear: 'leverBar',
+  }),
+  leverRow: pose('68,17', '59,23', '39,25', '53,15 68,12', '43,14 52,20', {
+    gear: 'leverBar',
+  }),
+  rowLong: pose('26,42', '34,47', '55,56', '38,35 43,24', '72,62 88,70', {
+    gear: 'lowBar',
+  }),
+  rowTop: pose('30,25', '37,32', '56,46', '49,36 43,24', '73,59 88,70', {
+    gear: 'lowBar',
+  }),
+  archerRow: pose('26,26', '31,34', '54,48', '24,42 23,25', '71,61 86,70', {
+    farArm: '51,30 72,25',
+    gear: 'rowBar',
+  }),
+  rowWide: pose('36,45', '42,51', '60,58', '31,39 23,25', '73,64 86,70', {
+    farArm: '56,39 72,25',
+    gear: 'rowBar',
+  }),
+  packRow: pose('27,33', '35,38', '56,42', '42,50 43,61', '51,56 52,71', {
+    farArm: '30,48 25,57',
+    farLeg: '67,55 74,69',
+    gear: 'rowPackLow',
+  }),
+  packUp: pose('27,33', '35,38', '56,42', '51,40 45,50', '51,56 52,71', {
+    farArm: '30,48 25,57',
+    farLeg: '67,55 74,69',
+    gear: 'rowPackHigh',
+  }),
+  faceStart: pose('61,17', '62,27', '66,46', '48,27 36,26', '58,59 52,71', {
+    farLeg: '75,59 80,70',
+    gear: 'bandLong',
+  }),
+  faceEnd: pose('61,17', '62,27', '66,46', '76,29 63,21', '58,59 52,71', {
+    farLeg: '75,59 80,70',
+    gear: 'bandShort',
+  }),
+  towelRowStart: pose('63,24', '63,34', '57,51', '51,32 40,30', '48,61 40,71', {
+    gear: 'rowStrapLong',
+  }),
+  towelRowEnd: pose('48,20', '50,30', '47,49', '63,33 47,25', '43,60 39,71', {
+    gear: 'rowStrapShort',
+  }),
+  support: pose('49,8', '49,18', '50,35', '49,29 48,41', '46,49 43,60', {
+    farArm: '55,29 56,41',
+    gear: 'dipBars',
+  }),
+  dip: pose('44,20', '47,30', '52,47', '60,36 49,41', '49,61 58,66', {
+    farArm: '66,34 57,41',
+    gear: 'dipBars',
+  }),
+  frontSupport: pose('45,8', '46,18', '50,37', '46,30 44,41', '51,49 51,60', {
+    gear: 'frontBar',
+  }),
+  frontDip: pose('38,19', '42,29', '51,45', '56,33 44,41', '54,57 57,68', {
+    gear: 'frontBar',
+  }),
+  russian: pose('58,23', '56,32', '55,50', '68,41 51,41', '51,62 41,68', {
+    gear: 'dipBars',
+  }),
+  muHang: pose('47,48', '47,55', '49,65', '43,47 44,41', '37,70 27,68', {
+    gear: 'frontBar',
+  }),
+  muPull: pose('43,31', '44,41', '50,54', '59,48 44,41', '45,64 38,69', {
+    gear: 'frontBar',
+  }),
+  muJump: pose('42,40', '44,48', '47,59', '39,44 44,41', '36,61 38,71', {
+    gear: 'frontBar',
+  }),
+  tuckSit: pose('49,8', '49,18', '50,35', '49,29 48,41', '36,31 34,45', {
+    farArm: '55,29 56,41',
+    gear: 'dipBars',
+  }),
+  climbLow: pose('45,30', '46,38', '50,49', '34,36 31,27', '34,52 31,64', {
+    farArm: '57,32 61,21',
+    farLeg: '62,55 62,65',
+    gear: 'wallHolds',
+  }),
+  climbReach: pose('49,22', '48,31', '49,44', '35,34 31,27', '34,52 31,64', {
+    farArm: '58,22 65,12',
+    farLeg: '61,45 66,54',
+    gear: 'wallHolds',
+  }),
+  climbFoot: pose('46,29', '46,37', '48,50', '34,36 31,27', '35,46 34,55', {
+    farArm: '57,32 61,21',
+    farLeg: '62,55 62,65',
+    gear: 'wallHolds',
+  }),
+  climbShift: pose('39,26', '40,35', '36,48', '31,37 31,27', '28,50 34,55', {
+    farArm: '51,31 61,21',
+    farLeg: '51,55 62,65',
+    gear: 'wallHolds',
+  }),
+};
+const supports = {
+  wall: 'M75 26V71H65',
+  chair: 'M32 50H59M35 50V71M56 50V71',
+  stickLow: 'M32 46H67',
+  stickHigh: 'M31 7H68',
+  handWeight: 'M41 48H49',
+  pushStep: 'M76 71V49H98',
+  stepRight: 'M69 70V52H94V70',
+  stepWide: 'M52 71V51H81V71',
+  bar: 'M25 12H75',
+  towel: 'M26 12H73 M41 23L45 12Q49 8 52 12L56 23',
+  offset: 'M26 12H76 M39 25L42 12Q45 9 47 12L48 25',
+  wideBar: 'M14 16H86',
+  leverBar: 'M53 12H81',
+  lowBar: 'M31 24H55 M54 25V69',
+  rowBar: 'M16 25H79M78 26V70',
+  dipBars: 'M39 41H66M40 42V71M65 42V71',
+  frontBar: 'M31 41H56M33 42V71',
+  bandLong: 'M13 16V52M13 25L36 26',
+  bandShort: 'M13 16V52M13 25L63 21',
+  rowStrapLong: 'M18 14V69M18 23L40 30',
+  rowStrapShort: 'M18 14V69M18 23L47 25',
+  rowPackLow: 'M14 57H28 M17 57V70M40 62H48L50 69H38Z',
+  rowPackHigh: 'M14 57H28 M17 57V70M42 51H49L51 58H40Z',
+  slider: 'M80 70H92',
+  wallHolds:
+    'M22 8V70 M26 28l5-2 2 1 M57 22l5-2 1 1 M62 13l4-2 2 1 M27 65l5-2 2 1 M58 66l5-2 2 1 M30 56l5-2 2 1 M62 55l5-2 2 1',
+};
+const detailsArt = {
+  pack: 'M51 34Q57 31 60 39L61 49 53 49Z',
+  carryPack: 'M50 25Q57 24 61 32L61 43 54 44Z',
+  belt: 'M46 35L51 35M49 35L50 48 M45 49Q50 44 55 49V55H45Z',
+  bandBottom: 'M44 41Q57 50 38 70Q30 69 36 66',
+  bandTop: 'M44 41Q57 51 51 61Q47 64 46 58',
+  pause: 'M77 23V32 M83 23V32',
+  fast: 'M75 35V20M70 25L75 20 80 25',
+};
+const closeups = {
+  halfGrip: [
+    'M15 49L28 36 44 34 47 48 53 48',
+    'M17 56L31 43 39 42',
+    'M46 50H83V57H71',
+  ],
+  openGrip: [
+    'M14 53L27 43 39 40 47 47 54 48',
+    'M18 59L31 49 37 47',
+    'M46 50H83V57H71',
+  ],
+  sloperGrip: [
+    'M14 46L26 33 40 30 55 34 64 41',
+    'M18 52L31 39 40 37',
+    'M24 50Q42 18 71 50L73 58H22Z',
+  ],
+};
+// Each illustrated phase has a short caption. Held positions have one frame.
+const plates = {
+  tilt: [
+    ['supine', 'Relax'],
+    ['tilt', 'Roll pelvis'],
+  ],
+  cat: [
+    ['quad', 'Lengthen'],
+    ['cat', 'Round'],
+  ],
+  bird: [
+    ['quad', 'Set up'],
+    ['bird', 'Opposite limbs'],
+  ],
+  breath: [
+    ['wall90', 'Feet on wall'],
+    ['wallLift', 'Lift & exhale'],
+  ],
+  supSlide: [
+    ['supBent', 'Bend knee'],
+    ['supSlide', 'Gently extend'],
+  ],
+  seatSlide: [
+    ['seat', 'Foot down'],
+    ['seatOut', 'Extend & look up'],
+  ],
+  bridge: [
+    ['supine', 'Set up'],
+    ['bridge', 'Lift hips'],
+  ],
+  oneBridge: [['oneBridge', 'One foot planted']],
+  hinge: [
+    ['stand', 'Stand tall'],
+    ['hinge', 'Reach heel back'],
+  ],
+  dead: [
+    ['deadStart', 'Set up'],
+    ['deadEnd', 'Opposite reach'],
+  ],
+  cossack: [
+    ['wideStance', 'Stand wide'],
+    ['cossack', 'Shift to one side'],
+  ],
+  good: [
+    ['stand', 'Stand tall'],
+    ['good', 'Hinge at hips'],
+  ],
+  switch: [
+    ['floorSit', 'One side'],
+    ['switch', 'Switch sides'],
+  ],
+  cars: [
+    ['march', 'Lift knee'],
+    ['circleHip', 'Open out'],
+  ],
+  slr: [
+    ['legsLong', 'Set up'],
+    ['raised', 'Lift & hold'],
+  ],
+  flexor: [
+    ['tallKneel', 'Half kneel'],
+    ['hipStretch', 'Shift gently'],
+  ],
+  hollow: [
+    ['tuck', 'Tuck'],
+    ['hollow', 'Lengthen'],
+  ],
+  cardio: [
+    ['march', 'Easy rhythm'],
+    ['stride', 'Keep moving'],
+  ],
+  walk: [['stride', 'Relaxed stride']],
+  arms: [
+    ['armsOut', 'Arms wide'],
+    ['circleArm', 'Circle'],
+  ],
+  wrists: [['wrist', 'Circle the wrist']],
+  pass: [
+    ['passFront', 'Wide grip'],
+    ['passOver', 'Move overhead'],
+  ],
+  scap: [
+    ['hang', 'Long arms'],
+    ['activeHang', 'Shoulders down'],
+  ],
+  ytw: [
+    ['proneY', 'Face down · Y'],
+    ['proneT', 'T'],
+    ['proneW', 'W'],
+  ],
+  rotate: [
+    ['rotationLow', 'Elbow tucked'],
+    ['rotation', 'Rotate up'],
+  ],
+  ramp: [
+    ['climbLow', 'Easy holds'],
+    ['climbReach', 'Build gradually'],
+  ],
+  limit: [
+    ['climbLow', 'Set your feet'],
+    ['climbReach', 'Make the move'],
+  ],
+  project: [
+    ['climbFoot', 'Set up crux'],
+    ['climbReach', 'Try the reach'],
+  ],
+  volume: [
+    ['climbLow', 'Easy route'],
+    ['climbShift', 'Shift weight'],
+  ],
+  feet: [
+    ['climbLow', 'Look at foothold'],
+    ['climbFoot', 'Place toe'],
+  ],
+  sloper: [
+    ['sloperGrip', 'Palm on sloper'],
+    ['climbLow', 'Hips underneath'],
+  ],
+  slab: [
+    ['climbFoot', 'Place foot'],
+    ['climbShift', 'Balance over foot'],
+  ],
+  half: [['halfGrip', 'Half-crimp grip']],
+  open: [['openGrip', 'Open-hand grip']],
+  barHang: [['hang', 'Hang from bar']],
+  towel: [['towelHang', 'Hold towel ends']],
+  offsetHang: [['offsetHang', 'Bar + towel']],
+  loadedHang: [['activeHang', 'Secure backpack', 'pack']],
+  pull: [
+    ['hang', 'Start still'],
+    ['chinBar', 'Chin clears bar'],
+  ],
+  fast: [
+    ['activeHang', 'Start still'],
+    ['chestBar', 'Pull fast', 'fast'],
+  ],
+  chest: [
+    ['activeHang', 'Set shoulders'],
+    ['chestBar', 'Chest to bar'],
+  ],
+  weighted: [
+    ['activeHang', 'Secure load', 'hangBelt'],
+    ['chinBar', 'Pull up', 'belt'],
+  ],
+  uneven: [
+    ['offsetHang', 'Offset grip'],
+    ['offsetTop', 'Toward bar hand'],
+  ],
+  archerRow: [
+    ['rowWide', 'Wide row setup'],
+    ['archerRow', 'Row to one hand'],
+  ],
+  archerPull: [
+    ['wideHang', 'Wide grip'],
+    ['archer', 'Pull to one side'],
+  ],
+  typewriter: [
+    ['archer', 'Hold high'],
+    ['typeRight', 'Shift across'],
+  ],
+  lever: [['lever', 'Tuck & hold']],
+  leverRow: [
+    ['lever', 'Long arms'],
+    ['leverRow', 'Row in tuck'],
+  ],
+  advLever: [
+    ['lever', 'Tight tuck'],
+    ['leverLong', 'Open hips'],
+  ],
+  knees: [
+    ['hang', 'Start still'],
+    ['hangKnees', 'Lift knees'],
+  ],
+  push: [
+    ['pushTop', 'High plank'],
+    ['pushLow', 'Lower together'],
+  ],
+  pseudo: [
+    ['leanTop', 'Lean forward'],
+    ['leanLow', 'Keep the lean'],
+  ],
+  row: [
+    ['rowLong', 'Long arms'],
+    ['rowTop', 'Chest to bar'],
+  ],
+  packRow: [
+    ['packRow', 'Bag down'],
+    ['packUp', 'Pull to hip'],
+  ],
+  face: [
+    ['faceStart', 'Band extended'],
+    ['faceEnd', 'Pull to face'],
+  ],
+  towelRow: [
+    ['towelRowStart', 'Lean back'],
+    ['towelRowEnd', 'Row high'],
+  ],
+  dips: [
+    ['support', 'Top support'],
+    ['dip', 'Lower smoothly'],
+  ],
+  straightDip: [
+    ['frontSupport', 'Over the bar'],
+    ['frontDip', 'Lower close'],
+  ],
+  support: [['frontSupport', 'Press down & hold']],
+  swing: [
+    ['archHang', 'Small arch'],
+    ['hollowHang', 'Hollow'],
+  ],
+  russian: [
+    ['russian', 'Forearms down'],
+    ['dip', 'Shift over hands'],
+  ],
+  negative: [
+    ['frontSupport', 'Start above'],
+    ['muPull', 'Lower through'],
+  ],
+  jump: [
+    ['muJump', 'Push from floor'],
+    ['frontSupport', 'Turn over & press'],
+  ],
+  bandMU: [
+    ['muHang', 'Band assistance', 'bandBottom'],
+    ['frontSupport', 'Press above', 'bandTop'],
+  ],
+  strictMU: [
+    ['muPull', 'Pull high'],
+    ['frontSupport', 'Turn over & press'],
+  ],
+  curl: [
+    ['bridge', 'Heels close'],
+    ['slideOut', 'Slide heels out'],
+  ],
+  side: [['side', 'Forearm side plank']],
+  split: [
+    ['splitTop', 'Rear foot raised'],
+    ['splitBottom', 'Lower'],
+  ],
+  step: [
+    ['stepLow', 'Whole foot on step'],
+    ['stepHigh', 'Stand on top'],
+  ],
+  carry: [['stride', 'Walk tall', 'carryPack']],
+  squatJump: [
+    ['squat', 'Bend'],
+    ['jumpUp', 'Jump & land softly'],
+  ],
+  lsit: [['tuckSit', 'Press down & tuck']],
+  heelSlide: [
+    ['supine', 'Knees bent'],
+    ['heelOut', 'Slide one heel'],
+  ],
+  bridgeMarch: [
+    ['bridge', 'Bridge'],
+    ['bridgeMarch', 'Lift one foot'],
+  ],
+  pauseChest: [
+    ['activeHang', 'Set shoulders'],
+    ['chestBar', 'Pause at chest', 'pause'],
+  ],
+  pauseDip: [
+    ['support', 'Top support'],
+    ['dip', 'Pause at depth', 'pause'],
+  ],
+  leanPush: [
+    ['elevated', 'Feet on step'],
+    ['elevatedLow', 'Lower with lean'],
+  ],
+  march: [
+    ['stand', 'Stand tall'],
+    ['march', 'Alternate knees'],
+  ],
+  squat: [
+    ['stand', 'Stand tall'],
+    ['squat', 'Sit between hips'],
+  ],
+  reverseLunge: [
+    ['stand', 'Stand tall'],
+    ['lunge', 'Step back'],
+  ],
+};
+function drawPose(key, detail) {
+  const grip = closeups[key];
+  if (grip) {
+    return (
+      '<path class="apparatus" d="' +
+      grip[2] +
+      '"/><path class="figure-limb" d="' +
+      grip[0] +
+      '"/><path class="figure-far" d="' +
+      grip[1] +
+      '"/>'
+    );
+  }
+  const p = poses[key];
+  const limb = (start, points, cls) =>
+    points
+      ? '<polyline class="' + cls + '" points="' + start + ' ' + points + '"/>'
+      : '';
+  const [hx, hy] = p.head.split(',');
+  const prop = p.gear
+    ? '<path class="apparatus" d="' + supports[p.gear] + '"/>'
+    : '';
+  const accessory =
+    detail === 'hangBelt'
+      ? '<path class="fig-detail" d="M45 51H53M49 51L50 60M45 61Q50 57 55 61V67H45Z"/>'
+      : detail
+        ? '<path class="fig-detail" d="' + detailsArt[detail] + '"/>'
+        : '';
+  const overheadBar = [
+    'bar',
+    'wideBar',
+    'towel',
+    'offset',
+    'leverBar',
+  ].includes(p.gear);
+  const surface = p.overhead
+    ? '<rect class="fig-ground" x="16" y="5" width="67" height="70" rx="5"/>'
+    : overheadBar
+      ? ''
+      : '<path class="fig-ground" d="M6 72H93"/>';
+  return (
+    surface +
+    prop +
+    limb(p.hip, p.farLeg, 'figure-far') +
+    limb(p.shoulder, p.farArm, 'figure-far') +
+    limb(p.hip, p.leg, 'figure-leg') +
+    '<path class="figure-body" d="' +
+    (p.back || 'M' + p.shoulder + 'L' + p.hip) +
+    '"/>' +
+    limb(p.shoulder, p.arm, 'figure-limb') +
+    '<circle class="figure-head" cx="' +
+    hx +
+    '" cy="' +
+    hy +
+    '" r="5.3"/>' +
+    (p.mark ? '<path class="fig-mark" d="' + p.mark + '"/>' : '') +
+    accessory
+  );
+}
+function illustration(id) {
+  const frames = plates[id];
+  const title = guides[id].title;
+  return (
+    '<figure class="movement-plate" role="img" aria-label="' +
+    esc(title + '. ' + frames.map((f) => f[1]).join(', then ')) +
+    '">' +
+    frames
+      .map(
+        ([key, label, detail]) =>
+          '<div class="pose-frame"><svg aria-hidden="true" focusable="false" viewBox="0 0 100 78">' +
+          drawPose(key, detail) +
+          '</svg><span>' +
+          esc(label) +
+          '</span></div>',
+      )
+      .join('<span class="pose-next" aria-hidden="true">›</span>') +
+    '</figure>'
+  );
+}
+
+function exercise(row) {
+  const g = row.guide;
+  const logDate =
+    (route().key === 'move' && getWeek().sessions.move) || dateKey();
+  const selector =
+    row.variants.length > 1
+      ? '<label class="switcher">Variation<select data-variant="' +
+        row.slot +
+        '" data-daily="' +
+        row.daily +
+        '" data-log-date="' +
+        esc(logDate) +
+        '">' +
+        row.variants
+          .map(
+            (v, i) =>
+              '<option value="' +
+              i +
+              '" ' +
+              (v.id === row.id ? 'selected' : '') +
+              '>' +
+              guides[v.id].title +
+              '</option>',
+          )
+          .join('') +
+        '</select></label>'
+      : '';
+  const lines = [
+    ['Set up', g.setup],
+    ['Move', g.movement],
+    ['Form cue', g.cue],
+    ...(row.tip ? [['Plan cue', row.tip]] : []),
+  ];
+  const details = read('card-view', 'guide') === 'compact' ? 'details' : 'div';
+  return (
+    '<article id="exercise-' +
+    row.track +
+    '" class="exercise ' +
+    (row.checked ? 'checked' : '') +
+    '"><div class="exercise-head"><label class="check"><input type="checkbox" aria-label="' +
+    esc('Complete ' + g.title) +
+    '" data-track="' +
+    row.track +
+    '" data-daily="' +
+    row.daily +
+    '" data-log-date="' +
+    esc(logDate) +
+    '" ' +
+    (row.checked ? 'checked' : '') +
+    '></label><h3 tabindex="-1">' +
+    esc(g.title) +
+    (row.optional ? ' <small class="optional">Optional</small>' : '') +
+    '</h3><span class="dose">' +
+    esc(row.dose) +
+    '</span></div>' +
+    selector +
+    '<' +
+    details +
+    '>' +
+    (details === 'details' ? '<summary>Exercise instructions</summary>' : '') +
+    '<div class="movement-guide">' +
+    illustration(row.id) +
+    '<dl class="instructions">' +
+    lines
+      .map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>')
+      .join('') +
+    '</dl></div></' +
+    details +
+    '></article>'
+  );
+}
+function groupHTML(g) {
+  return (
+    '<section class="group" id="' +
+    g.anchor +
+    '"><div class="group-header"><div class="group-icon">' +
+    icon(
+      g.optional
+        ? 'focus'
+        : g.timer
+          ? 'clock'
+          : g.daily === 'm6'
+            ? 'sun'
+            : g.daily
+              ? 'mobility'
+              : 'stack',
+    ) +
+    '</div><div><h2 tabindex="-1">' +
+    esc(g.name) +
+    '</h2><p>' +
+    esc(g.purpose) +
+    '</p></div></div>' +
+    (g.timer ? '<div id="hang-timer">' + timerContent() + '</div>' : '') +
+    '<div class="cards">' +
+    g.rows.map(exercise).join('') +
+    '</div></section>'
+  );
+}
+function scheduleName(key) {
+  if (!key) return 'Recovery day';
+  const s = program(key);
+  return key === 'move' || key === 'atHome' ? s.title : s.short + ' · ' + s.title;
+}
+function workoutRow(key, date) {
+  if (!key) return '<div class="session-row">' + icon('sun') + '<span><strong>Recovery day</strong><small>Morning mobility only</small></span></div>';
+  const s = program(key);
+  const logged = key === 'atHome' ? (getDay(date).homeWorkoutDone && date) : getWeek().sessions[key];
+  const detail = key === 'move' ? '30 min walk · shares your morning mobility checklist' : s.time + ' · Open workout checklist';
+  return '<a class="session-row" href="#session/' + key + '">' + icon(logged ? 'check' : s.icon) +
+    '<span><strong>' + esc(scheduleName(key)) + '</strong><small>' + esc(detail) +
+    (logged ? ' · Logged ' + esc(logged) : '') + '</small></span></a>';
+}
+function weekAgenda(dates) {
+  return dates.map(date => {
+    const current = date === dateKey(), key = ascentSessionFor(date,getMode());
+    const label = new Date(date + 'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+    return '<div class="agenda-day"' + (current ? ' aria-current="date"' : '') + '><b>' + esc(label) +
+      (current ? ' · Today' : '') + '</b>' + (key ? '<small>Morning mobility +</small>' : '') + workoutRow(key,date) + '</div>';
+  }).join('');
+}
+function home() {
+  const day = getDay();
+  const mode = routineModes[day.mode] ? day.mode : 'full',
+    plan = routineModes[mode];
+  const groups = normaliseGroups(dailyGroups(mode));
+  const switches = modeButtons(
+    Object.entries(routineModes).map(([k, v]) => [k, v.label, v.time]),
+    mode,
+    'routine',
+  );
+  const key = ascentSessionFor(dateKey(), getMode());
+  const tally = totals(groups), name = scheduleName(key);
+  let body = panel('Today’s checklist',
+    '<a class="session-row" href="#mobility-guide" data-jump="mobility-guide">' + icon('mobility') +
+    '<span><strong>Morning mobility</strong><small>' + plan.label + ' · ' + plan.time + ' · ' +
+    tally.done + '/' + tally.total + ' exercises</small></span></a>' +
+    workoutRow(key,dateKey()) + '<a class="inline-link" href="#week">See the full week →</a>') +
+    '<section id="mobility-guide" class="section-gap"><h2 tabindex="-1">Morning mobility</h2><p>' +
+    esc(plan.desc) + '</p>' + overview(groups,switches) + '</section>';
+  if (mode === 'pelvic')
+    body += '<div class="group">' + legComfort() + '</div>';
+  body += groups.map(groupHTML).join('');
+  if (mode === 'travel')
+    body +=
+      '<div class="section-gap">' +
+      normaliseGroups(
+        [{ ...travelCircuit, daily: 'travel-bar', key: 'circuit' }],
+        'travel',
+      )
+        .map(groupHTML)
+        .join('') +
+      '</div>';
+  return (
+    hero(new Date().toLocaleDateString(undefined,{weekday:'long'}), 'Today’s training',
+      key ? 'Morning mobility + ' + name : 'Recovery day · Morning mobility only', [
+        ['mobility', plan.time + ' mobility'],
+        ...(key ? [[program(key).icon, key === 'move' ? '30 min walk' : program(key).time + ' workout']] : []),
+      ]) +
+    two(
+      body,
+      indexPanel(groups) +
+        panel(
+          icon('focus') + ' Mobility focus',
+          '<p>' +
+            focusNote +
+            '</p><a class="inline-link" href="#info">Read the program review →</a>',
+          'accent',
+        ) +
+        panel(icon('week') + ' This week', '<a href="#week" class="inline-link">See the day-by-day plan →</a>'),
+    )
+  );
+}
+function currentGroups(k) {
+  const s = program(k),
+    w = getWeek(),
+    scope = getMode() + '-' + k,
+    focus = w.focus?.[scope] || 0;
+  const gs = s.groups();
+  if (s.options) gs.push({ ...s.options[focus], key: 'focus' + focus });
+  if (s.after) gs.push({ ...s.after, key: 'after' });
+  const dayKey = k === 'move' && w.sessions.move ? w.sessions.move : dateKey();
+  return { s, focus, groups: normaliseGroups(gs, k, getDay(dayKey), w) };
+}
+function milestones(n) {
+  const crit = read('criteria', {});
+  return phases[n].exit
+    .map(
+      ([id, label]) =>
+        '<label class="criterion"><input type="checkbox" data-criterion="' +
+        id +
+        '" ' +
+        (crit[id] ? 'checked' : '') +
+        '>' +
+        esc(label) +
+        '</label>',
+    )
+    .join('');
+}
+function session(k) {
+  const { s, groups, focus } = currentGroups(k),
+    w = getWeek(),
+    done =
+      k === 'atHome' ? getDay().homeWorkoutDone && dateKey() : w.sessions[k];
+  let controls = '';
+  if (k === 'strengthA')
+    controls =
+      '<strong>Training phase</strong>' +
+      modeButtons(
+        Object.keys(phases).map((n) => [n, n + ' · ' + phases[n].name]),
+        getBlock(),
+        'phase',
+      );
+  if (s.options)
+    controls =
+      '<strong>Choose this week’s focus</strong>' +
+      modeButtons(
+        s.options.map((o, i) => [i, o.name]),
+        focus,
+        'focus',
+      );
+  let body =
+    (controls
+      ? '<div class="panel" style="margin-bottom:14px">' + controls + '</div>'
+      : '') +
+    overview(groups) +
+    groups.map(groupHTML).join('');
+  if (k === 'strengthA')
+    body += panel(
+      'Phase milestones',
+      milestones(getBlock()) +
+        '<a class="inline-link" href="#progress">Open strength log →</a>',
+    );
+  if ((k === 'climbA' || k === 'climbB') && getMode() === 'climb')
+    body += panel(
+      'Your climbing modifications',
+      '<p>Your saved plan limits high heel hooks and drop knees while your leg is symptomatic. Choose comfortable footholds and avoid finishing with a deep chin-tucked stretch.</p>',
+    );
+  const completion = panel(
+    'Session log',
+    '<p>' +
+      (done
+        ? 'Recorded on ' + esc(done) + '.'
+        : 'Record the session after training. You can log a modified session even if you leave exercises unchecked.') +
+      '</p><div class="section-gap">' +
+      btn('finish', done ? 'Undo session log' : 'Log session complete', !done) +
+      (embedded && done ? ' '+btn('daily-summary','Review today’s food & weight',true) : '') +
+      '</div>',
+  );
+  return (
+    hero(s.short, s.title, s.summary, [
+      ['clock', s.time],
+      ['stack', groups.length + ' blocks'],
+      ['focus', s.type + ' day'],
+    ]) +
+    two(
+      body + '<div class="section-gap">' + completion + '</div>',
+      indexPanel(groups) +
+        panel(
+          'Training effort',
+          '<p>RPE is your rating of perceived exertion. At RPE 7, aim to finish with roughly three good repetitions in reserve. Adjust assistance, load or range to keep your form.</p>',
+          'accent',
+        ) +
+        '<a href="#week" class="back">← All weekly sessions</a>',
+    )
+  );
+}
+function weekly() {
+  const w = getWeek(),
+    dates = weekDates(),
+    sessions = order.filter((k) => w.sessions[k]).length,
+    days = dates.filter(dayDone).length;
+  const atHome = getMode() === 'home';
+  const homeDays = dates.filter((d) => getDay(d).homeWorkoutDone).length;
+  const ci = read('checkins', {})[weekKey()] || {};
+  const history = read('checkins', {});
+  const lastSunday = new Date();
+  lastSunday.setDate(lastSunday.getDate() - 7);
+  const worsening =
+    ci.sciatic === 'worse' && history[weekKey(lastSunday)]?.sciatic === 'worse';
+  const form =
+    (worsening
+      ? '<p class="note">You recorded worsening leg symptoms two weeks in a row. Arrange a clinical review before increasing training.</p>'
+      : '') +
+    '<form id="weekly-form"><div class="form-grid"><label>Leg symptoms compared with last week<select name="sciatic"><option value="">Choose if relevant</option>' +
+    ['better', 'same', 'worse']
+      .map(
+        (x) =>
+          '<option ' +
+          (ci.sciatic === x ? 'selected' : '') +
+          '>' +
+          x +
+          '</option>',
+      )
+      .join('') +
+    '</select></label><label>Best set, climb or park skill<input name="best" type="text" value="' +
+    esc(ci.best) +
+    '" placeholder="e.g. 5 clean pull-ups"></label><label>One adjustment for next week<input name="adjust" type="text" value="' +
+    esc(ci.adjust) +
+    '" placeholder="e.g. move Strength A to Tuesday"></label></div><button class="btn primary">Save weekly check-in</button>' +
+    (ci.savedAt ? ' <small>Saved ' + esc(ci.savedAt) + '</small>' : '') +
+    '</form>';
+  const daysUI =
+    '<div class="week-days">' +
+    dates
+      .map(
+        (d, i) =>
+          '<span>' +
+          ['M', 'T', 'W', 'T', 'F', 'S', 'S'][i] +
+          '<i title="' +
+          d +
+          '" class="' +
+          (dayDone(d) ? 'complete ' : '') +
+          (d === dateKey() ? 'today' : '') +
+          '">' +
+          (dayDone(d) ? '✓' : '·') +
+          '</i></span>',
+      )
+      .join('') +
+    '</div>';
+  return (
+    hero(
+      'Week ' + weekKey().split('W')[1],
+      'Weekly plan',
+      'Morning mobility is scheduled every day. Open the workout listed for your weekday.',
+      [
+        ...(atHome
+          ? [
+              ['clock', '20–25 min'],
+              ['home', 'Floor space only'],
+            ]
+          : [
+              ['week', '5 sessions'],
+              ['sun', '2 rest days'],
+              ['pin', getMode() === 'park' ? 'Outdoor park' : 'Climbing gym'],
+            ]),
+      ],
+    ) +
+    two(
+      '<div class="stack">' +
+        panel('This week’s schedule', weekAgenda(dates)) + panel('All workout guides', sessionRows()) +
+        (atHome
+          ? panel(
+              'Training at home',
+              '<p>Use this session on a day you would otherwise train. Start with one round when you are short on time. Add a second once the first feels comfortable.</p>',
+            )
+          : panel('Session spacing', list(spacing))) +
+        panel('Weekly check-in', form) +
+        '</div>',
+      panel(
+        'Weekly progress',
+        (atHome
+          ? ''
+          : '<div class="split"><b>Gym / park plan</b><span class="fraction">' +
+            sessions +
+            '/5</span></div>' +
+            meter(sessions, 5)) +
+          '<div class="split"><b>Home workouts</b><span class="fraction">' +
+          homeDays +
+          '</span></div>' +
+          '<h3 class="section-gap">Mobility days · ' +
+          days +
+          '/7</h3>' +
+          daysUI,
+      ),
+    )
+  );
+}
+function progress() {
+  const tests = read('tests', []),
+    cis = read('checkins', {}),
+    last = tests.at(-1),
+    due = last
+      ? Math.max(
+          0,
+          28 -
+            Math.floor(
+              (new Date(dateKey() + 'T12:00:00') -
+                new Date(last.date + 'T12:00:00')) /
+                86400000,
+            ),
+        )
+      : 0;
+  const form =
+    '<form id="test-form"><div class="form-grid"><label>Strict pull-ups · reps<input name="pullups" type="number" min="0" step="1" required></label><label>Full-range dips · reps<input name="dips" type="number" min="0" step="1" required></label></div><button class="btn primary">Save strength test</button></form>';
+  const history =
+    tests
+      .map((t, i) => {
+        const prev = tests[i - 1];
+        const delta = (k) =>
+          prev
+            ? ' (' + (t[k] - prev[k] > 0 ? '+' : '') + (t[k] - prev[k]) + ')'
+            : '';
+        return (
+          '<div class="record"><small>' +
+          esc(t.date) +
+          '</small><div>' +
+          esc(t.pullups) +
+          ' pull-ups' +
+          delta('pullups') +
+          ' · ' +
+          esc(t.dips) +
+          ' dips' +
+          delta('dips') +
+          '</div></div>'
+        );
+      })
+      .reverse()
+      .join('') || '<p>Your first saved test will appear here.</p>';
+  const audit =
+    Object.keys(cis)
+      .sort()
+      .reverse()
+      .map((k) => {
+        const c = cis[k];
+        return (
+          '<div class="record"><b>' +
+          esc(k) +
+          '</b>' +
+          (c.sciatic
+            ? '<div>Leg symptoms · ' + esc(c.sciatic) + '</div>'
+            : '') +
+          (c.best ? '<p>' + esc(c.best) + '</p>' : '') +
+          (c.adjust ? '<p>Next week · ' + esc(c.adjust) + '</p>' : '') +
+          '</div>'
+        );
+      })
+      .join('') ||
+    '<a class="inline-link" href="#week">Add your first weekly check-in →</a>';
+  const testGuide = normaliseGroups(
+    [
+      group(
+        'Strength test technique',
+        'After your usual upper-body warm-up, do one set of clean pull-ups. Rest five minutes, then do one set of dips. End each set when the next rep would lose form.',
+        [ex('pull', '1 test set'), ex('dips', '1 test set')],
+        { key: 'test' + dateKey() },
+      ),
+    ],
+    'test',
+  );
+  return (
+    hero(
+      'Training log',
+      'Progress',
+      'Compare your monthly strength tests, review weekly notes and track the milestones for each muscle-up phase.',
+      [
+        ['clock', '4-week retest'],
+        ['stack', '3 phases'],
+      ],
+    ) +
+    two(
+      '<div class="stack">' +
+        panel(
+          'Log a strength test',
+          '<p>' +
+            (last
+              ? due
+                ? 'Next test in ' + due + ' days.'
+                : 'Your next test is due.'
+              : 'Start with a baseline under conditions you can repeat.') +
+            '</p>' +
+            form,
+        ) +
+        testGuide.map(groupHTML).join('') +
+        panel('Strength history', history) +
+        panel('Weekly check-ins', audit) +
+        '</div>',
+      panel(
+        'Muscle-up milestones',
+        Object.entries(phases)
+          .map(
+            ([n, b]) =>
+              '<h3 class="section-gap">' +
+              n +
+              ' · ' +
+              b.name +
+              '</h3>' +
+              milestones(n),
+          )
+          .join(''),
+      ),
+    )
+  );
+}
+function legComfort() {
+  return panel(
+    'Stretching when your leg feels irritated',
+    '<p>Begin with a short, comfortable walk if walking feels good. For the half-kneeling stretch, use a small pelvic tuck and move forward just far enough to feel a mild stretch at the front of the rear hip. Ease out and check how the leg feels afterward.</p>' +
+      '<p>If a toe touch or straight-leg hamstring stretch sends burning, tingling or pain farther down the leg, release it and skip that stretch for now. A heel slide in a shorter range is an option if it feels comfortable. You can also skip floor work that day.</p>' +
+      '<p>If a physiotherapist has advised a seated sciatic slider, gently straighten the knee as you point the foot and lift your gaze. Lower the foot as you lower your chin. Keep it painless, without an end-range hold, and follow the dose they gave you.</p>' +
+      '<div class="refs"><a href="https://www.southtees.nhs.uk/resources/sciatic-nerve-slider/">NHS slider instructions</a><a href="https://www.nhs.uk/conditions/sciatica/">NHS sciatica guidance</a></div>',
+  );
+}
+function info() {
+  const full =
+    '<p>The full routine starts with breathing and coordination, then adds glute and trunk strength, hip mobility and a gentle hip-flexor stretch. The short routine prioritises strength. The travel reset uses a pelvic tilt and bridge.</p>';
+  return (
+    hero(
+      'Program reference',
+      'Field guide',
+      'Understand the mobility work, the weekly training split and how to adapt the program when you travel.',
+      [
+        ['focus', 'Pelvic control'],
+        ['climb', 'Bar muscle-up'],
+      ],
+    ) +
+    two(
+      '<div class="stack">' +
+        panel(
+          'Anterior pelvic tilt',
+          full +
+            '<p>' +
+            focusNote +
+            '</p><p>A review specific to anterior pelvic tilt found only four small studies and rated the evidence very low. A later meta-analysis found no significant change in lumbar or pelvic posture with strengthening, and no significant postural effect from stretching. A lasting change in standing tilt is uncertain.</p>' +
+            sourceLinks,
+        ) +
+        panel(
+          'Where each exercise fits',
+          list([
+            '<b>Pelvic movement and control.</b> Cat–cow and 90/90 breathing help you explore pelvic position. Bird dogs and dead bugs challenge you to keep it steady as a limb moves.',
+            '<b>Hip extension.</b> Bridges, single-leg bridges and hip hinges progressively load the hip extensors. The half-kneeling stretch explores front-of-hip range without adding a backbend.',
+            '<b>General mobility.</b> Cossacks, hip switches, controlled circles and leg raises are accessories for range and control. Keep ranges comfortable.',
+            '<b>Sciatic sliders.</b> These address a separate symptom goal. Use the version and dose advised by your physiotherapist. You can complete every routine without them.',
+          ]),
+        ) +
+        legComfort() +
+        panel(
+          'When to get leg symptoms assessed',
+          '<p>Stop an exercise if it triggers pain or spreading tingling. Pain or tingling down a leg can have several causes. Arrange an assessment if symptoms worsen, limit daily activity or persist for a few weeks. Seek emergency care for symptoms on both sides, new numbness around the groin or bottom, changes in bladder or bowel control, or severe or worsening weakness or numbness in both legs.</p><div class="refs"><a href="https://www.nhs.uk/conditions/sciatica/">NHS sciatica guidance</a></div>',
+        ) +
+        panel(
+          'Choose one strength challenge',
+          '<p>In Strength A, open phase 1 and use the Variation selector on pull-ups, dips or pseudo-planche push-ups. For your first strict bar muscle-up, I would prioritise the paused chest-to-bar pull-up if you can already reach chest height. Use assistance to practise the same path while you build that height.</p>' +
+            '<p>Pick one harder variation per session as a swap for the usual sets. Keep one or two clean reps in reserve. In the weekly check-in, record the reps, assistance or step height. When all sets reach the top of the range with the same form across two sessions, change one thing, such as a little less assistance.</p>' +
+            '<div class="refs"><a href="#session/strengthA">Open Strength A</a><a href="https://pubmed.ncbi.nlm.nih.gov/41843416/">ACSM resistance training review</a></div>',
+        ) +
+        panel(
+          'Muscle-up program',
+          '<p>Climb A or Park A is your grip and limit day. Strength A builds the pull and turnover in three phases. Move pairs walking with mobility. Climb B or Park B rotates its focus, and Strength B maintains pushing, pulling and lower-body strength.</p><p>Use the phase milestones and the four-week test in Progress to decide when to advance. On a low-energy day, reduce working sets or use more assistance.</p>',
+        ) +
+        panel(
+          'Travel & equipment',
+          '<p>Select At home in Training location for the floor-only workout. It is also available in the weekly session list from either training location. Select Outdoor park to replace the climbing days with bar sessions. Equipment switches between bodyweight with a band and added weights. The Travel reset on Today includes a separate, optional bar circuit.</p><p>When returning to climbing, ease back into your usual volume and check how your fingers feel the following day.</p>',
+        ) +
+        panel(
+          'Nutrition notes',
+          '<p>Your saved plan starts at roughly 35 kcal/kg/day and 1.8–2.0 g of protein/kg/day across three or four meals. It places a meal about two hours before harder sessions and a meal with carbohydrates and protein afterward. Review intake alongside training energy and longer-term weight trends.</p><p>The original supplement notes list 5 g of creatine daily and 15 g of collagen with orange juice before training. These are personal plan notes; all exercise checklists work independently of food or supplements.</p>',
+        ) +
+        '</div>',
+      panel('Open a program', sessionRows()) +
+        panel(
+          'Daily mobility',
+          '<a class="inline-link" href="#home">Open today’s checklist →</a>',
+          'accent',
+        ),
+    )
+  );
+}
+
+let countdown = { running: false, set: 1, rep: 1, phase: 'Ready', end: 0 };
+let timerHandle = null,
+  audio = null;
+function beep(freq) {
+  try {
+    if (!audio)
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audio.createOscillator(),
+      gain = audio.createGain();
+    osc.frequency.value = freq;
+    gain.gain.value = 0.12;
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.12);
+    osc.stop(audio.currentTime + 0.12);
+  } catch {}
+}
+function timerContent() {
+  const t = countdown,
+    seconds = t.running
+      ? Math.max(0, Math.ceil((t.end - Date.now()) / 1000))
+      : 7;
+  const display =
+    t.phase === 'Complete'
+      ? '✓'
+      : seconds > 59
+        ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+        : seconds + 's';
+  return (
+    '<div class="timer">' +
+    icon('clock') +
+    '<strong class="mono">' +
+    display +
+    '</strong><span class="stat">' +
+    t.phase +
+    ' · set ' +
+    t.set +
+    '/3 · rep ' +
+    t.rep +
+    '/6</span>' +
+    btn(
+      t.running ? 'timer-stop' : 'timer-start',
+      t.running ? 'Stop timer' : 'Start repeaters',
+    ) +
+    '</div>'
+  );
+}
+let lastClock = '';
+function updateClock() {
+  const box = document.getElementById('hang-timer');
+  if (box) {
+    const html = timerContent();
+    if (html === lastClock && box.innerHTML === html) return;
+    lastClock = html;
+    const active = document.activeElement?.dataset.act;
+    box.innerHTML = html;
+    if (active?.startsWith('timer-'))
+      box.querySelector('button').focus({ preventScroll: true });
+  }
+}
+function stopClock() {
+  clearInterval(timerHandle);
+  timerHandle = null;
+  countdown = { running: false, set: 1, rep: 1, phase: 'Ready', end: 0 };
+}
+function tickClock() {
+  const t = countdown;
+  let changed = false;
+  while (t.running && Date.now() >= t.end) {
+    changed = true;
+    if (t.phase === 'Hang' && t.rep === 6 && t.set === 3) {
+      t.running = false;
+      t.phase = 'Complete';
+      clearInterval(timerHandle);
+    } else if (t.phase === 'Hang') {
+      t.phase = t.rep === 6 ? 'Set rest' : 'Release';
+      t.end += (t.rep === 6 ? 180 : 3) * 1000;
+    } else {
+      if (t.phase === 'Set rest') {
+        t.set++;
+        t.rep = 1;
+      } else {
+        t.rep++;
+      }
+      t.phase = 'Hang';
+      t.end += 7000;
+    }
+  }
+  if (changed) beep(t.phase === 'Hang' ? 880 : 440);
+  updateClock();
+}
+function startClock() {
+  stopClock();
+  countdown.running = true;
+  countdown.phase = 'Hang';
+  countdown.end = Date.now() + 7000;
+  beep(880);
+  timerHandle = setInterval(tickClock, 500);
+  updateClock();
+}
+function applyTheme() {
+  document.documentElement.dataset.scenery = read('scenery', 'auto');
+  const dark = read('theme', 'light') === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]').content = dark
+    ? '#171e1a'
+    : '#f4f4ed';
+}
+let renderedDate = dateKey();
+function render(keepFocus = false) {
+  const active = keepFocus ? document.activeElement : null;
+  const attr =
+    active &&
+    ['data-track', 'data-criterion', 'data-variant', 'id', 'data-act'].find(
+      (a) => active.hasAttribute(a),
+    );
+  const attrValue = attr && active.getAttribute(attr),
+    val = active?.getAttribute('data-val');
+  const { page, key } = route();
+  applyTheme();
+  renderedDate = dateKey();
+  const title = key ? program(key).short : pageNames[page];
+  const body = key
+    ? session(key)
+    : { home, week: weekly, progress, info }[page]();
+  root.innerHTML =
+    '<div class="shell">' +
+    nav(page) +
+    '<main id="main"><div class="topbar"><div class="crumbs">' +
+    (key ? '<a href="#week">Weekly plan</a>' : 'Training') +
+    ' <span aria-hidden="true">/</span> <b>' +
+    title +
+    '</b></div><div class="date">' +
+    icon('week') +
+    new Date().toLocaleDateString(undefined, {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    }) +
+    '</div></div>' +
+    (storageFailed
+      ? '<div role="status" class="note">Device storage is unavailable. Progress will last for this open page.</div>'
+      : '') +
+    body +
+    '</main></div>';
+  document.title = title + ' · Ascent';
+  if(embedded)parent.postMessage({type:'training-route',path:location.hash.slice(1)||'home'},location.origin);
+  if (attr) {
+    const sel =
+      '[' +
+      attr +
+      '="' +
+      CSS.escape(attrValue) +
+      '"]' +
+      (val ? '[data-val="' + CSS.escape(val) + '"]' : '');
+    root.querySelector(sel)?.focus({ preventScroll: true });
+  }
+}
+function jump(id) {
+  const section = document.getElementById(id);
+  section?.scrollIntoView({ block: 'start' });
+  section?.querySelector('h2,h3')?.focus({ preventScroll: true });
+}
+root.addEventListener('click', (event) => {
+  const jumpLink = event.target.closest('[data-jump]');
+  if (jumpLink) {
+    event.preventDefault();
+    jump(jumpLink.dataset.jump);
+    return;
+  }
+  const b = event.target.closest('button[data-act]');
+  if (!b) return;
+  const action = b.dataset.act,
+    val = b.dataset.val,
+    { key } = route(),
+    d = getDay(),
+    w = getWeek();
+  switch (action) {
+    case 'settings':
+      settingsOpen = !settingsOpen;
+      break;
+    case 'theme':
+      save(
+        'theme',
+        document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark',
+      );
+      break;
+    case 'card-view':
+      save('card-view', val);
+      break;
+    case 'routine':
+      d.mode = val;
+      save('day-' + dateKey(), d);
+      break;
+    case 'phase':
+      save('block', val);
+      break;
+    case 'focus':
+      w.focus = { ...w.focus, [getMode() + '-' + key]: Number(val) };
+      save('week-' + weekKey(), w);
+      break;
+    case 'daily-summary':
+      parent.postMessage({type:'training-food'},location.origin);return;
+    case 'finish':
+      if (key === 'atHome') {
+        d.homeWorkoutDone = !d.homeWorkoutDone;
+        save('day-' + dateKey(), d);
+        break;
+      }
+      w.sessions[key] = w.sessions[key] ? null : dateKey();
+      w.sessionLocations ??= {};
+      if(w.sessions[key])w.sessionLocations[key]=getMode();else delete w.sessionLocations[key];
+      save('week-' + weekKey(), w);
+      break;
+    case 'timer-start':
+      startClock();
+      return;
+    case 'timer-stop':
+      stopClock();
+      updateClock();
+      return;
+    default:
+      return;
+  }
+  render(true);
+});
+root.addEventListener('change', (event) => {
+  const el = event.target;
+  const w = getWeek();
+  if (el.dataset.track) {
+    if (el.dataset.daily === 'true') {
+      const date = el.dataset.logDate || dateKey(),
+        d = getDay(date);
+      d.steps = { ...d.steps, [el.dataset.track]: el.checked };
+      save('day-' + date, d);
+    } else {
+      w.checks = { ...w.checks, [el.dataset.track]: el.checked };
+      save('week-' + weekKey(), w);
+    }
+  } else if (el.dataset.criterion) {
+    save('criteria', {
+      ...read('criteria', {}),
+      [el.dataset.criterion]: el.checked,
+    });
+  } else if (el.dataset.variant) {
+    const daily = el.dataset.daily === 'true';
+    const date = el.dataset.logDate || dateKey();
+    const log = daily ? getDay(date) : w;
+    log.variants = { ...log.variants, [el.dataset.variant]: Number(el.value) };
+    save(daily ? 'day-' + date : 'week-' + weekKey(), log);
+  } else if (el.id === 'location') {
+    const current = route().key;
+    save('loc', el.value);
+    stopClock();
+    if (current && el.value === 'home' && current !== 'atHome') {
+      location.hash = '#session/atHome';
+      return;
+    }
+    if (current === 'atHome' && el.value !== 'home') {
+      location.hash = '#week';
+      return;
+    }
+  } else if (el.id === 'scenery') {
+    save('scenery', el.value);
+  } else if (el.id === 'equipment') {
+    save('wt', el.value);
+  } else if (el.id === 'jump-select') {
+    if (el.value) jump(el.value);
+    el.value = '';
+    return;
+  } else return;
+  render(true);
+});
+root.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const form = event.target,
+    data = new FormData(form);
+  if (form.id === 'weekly-form') {
+    const w = getWeek(),
+      cis = read('checkins', {});
+    cis[weekKey()] = {
+      sciatic: data.get('sciatic'),
+      best: data.get('best'),
+      adjust: data.get('adjust'),
+      sessions: order.filter((k) => w.sessions[k]).length,
+      homeWorkouts: weekDates().filter((d) => getDay(d).homeWorkoutDone).length,
+      routineDays: weekDates().filter(dayDone).length,
+      savedAt: dateKey(),
+    };
+    save('checkins', cis);
+  } else if (form.id === 'test-form') {
+    if (!form.reportValidity()) return;
+    save('tests', [
+      ...read('tests', []),
+      {
+        date: dateKey(),
+        pullups: Number(data.get('pullups')),
+        dips: Number(data.get('dips')),
+      },
+    ]);
+  } else return;
+  render();
+  document
+    .getElementById(form.id)
+    ?.querySelector('button')
+    ?.focus({ preventScroll: true });
+});
+window.addEventListener('hashchange', () => {
+  stopClock();
+  settingsOpen = false;
+  render();
+  window.scrollTo(0, 0);
+  const h = root.querySelector('h1');
+  h.tabIndex = -1;
+  h.focus({ preventScroll: true });
+});
+window.addEventListener('storage', (e) => {
+  if (!e.key || e.key.startsWith('tracker-v3-')) render(true);
+});
+window.addEventListener('focus', () => {
+  if (renderedDate !== dateKey()) render(true);
+});
+render();
+</script>
+</body>
+</html>

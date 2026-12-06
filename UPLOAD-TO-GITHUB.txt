@@ -1,0 +1,11 @@
+ASCENT · WORKOUT, FOOD & WEIGHT
+
+Publish the contents of this folder together at the root of your GitHub Pages site. Keep the planner and planner-logic folders intact. No build or API keys are required. Open the published HTTPS address, or serve this folder locally with python3 -m http.server 8000 and open http://localhost:8000. Opening index.html directly from the file manager cannot load the JavaScript modules.
+
+Overview shows workouts, food from the selected meal plan and journal, and recorded weight for the same local date. Use the date picker to review earlier days. Use Workout for Ascent’s illustrated routines, including training at home, in the gym and at the park. Log a session at the end of training to include it in the overview. A checked exercise on its own does not log the whole session.
+
+Log a planned meal from Overview or Meal plan. Both controls use the same record. Food journal is for extra meals. Protein can be left blank, and partial totals are marked. Switching between original and alternative meal plans changes which plan log is included. Weight trends use the recorded measurements in the seven days through the reviewed date.
+
+Your browser stores your records. To keep existing Daily Plate records automatically, use its existing site address, including the project path, on the same browser and device. A prior Daily Plate complete backup can also be restored in Settings. Existing Ascent logs are recognized on the same origin (scheme, host and port). Browsers isolate different origins. If moving old workout records from another origin, first serve this version at the old workout address and export a complete backup there. At a new address, restore that complete backup first, then restore the Daily Plate backup to bring in its journal and plans. Review each restore confirmation before replacing records. Keep backups private.
+
+Settings > Export complete backup saves workout history, preferences, food plans, shopping, journal and weight together. Full restores replace all three stores. Older Daily Plate and journal formats update the relevant records. No accounts or cross-device sync. The static release supports manual food entry. AI photo estimates require Daily Plate’s separate server. Open the app online once and let offline preparation finish before disconnecting.

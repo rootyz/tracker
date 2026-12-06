@@ -1,0 +1,515 @@
+{
+  "foods": {
+    "oats": {
+      "label": "oats (dry)",
+      "k": 370,
+      "p": 13
+    },
+    "milk": {
+      "label": "semi-skimmed milk (ml)",
+      "k": 47,
+      "p": 3.4
+    },
+    "skyr": {
+      "label": "plain low-fat skyr",
+      "k": 63,
+      "p": 11
+    },
+    "berries": {
+      "label": "berries",
+      "k": 50,
+      "p": 1
+    },
+    "walnuts": {
+      "label": "unsalted walnuts",
+      "k": 654,
+      "p": 15
+    },
+    "eggs": {
+      "label": "eggs (edible weight)",
+      "k": 144,
+      "p": 12.6
+    },
+    "potatoes": {
+      "label": "potatoes (raw)",
+      "k": 77,
+      "p": 2
+    },
+    "veg": {
+      "label": "mixed vegetables (raw)",
+      "k": 35,
+      "p": 2
+    },
+    "oil": {
+      "label": "olive oil",
+      "k": 900,
+      "p": 0
+    },
+    "orange": {
+      "label": "orange (peeled)",
+      "k": 47,
+      "p": 0.9
+    },
+    "yogurt": {
+      "label": "plain 2% Greek yogurt (9–10 g protein/100 g)",
+      "k": 73,
+      "p": 9.5
+    },
+    "banana": {
+      "label": "banana (peeled)",
+      "k": 89,
+      "p": 1.1
+    },
+    "chia": {
+      "label": "chia seeds",
+      "k": 486,
+      "p": 17
+    },
+    "apple": {
+      "label": "apple (edible portion)",
+      "k": 52,
+      "p": 0.3
+    },
+    "almonds": {
+      "label": "unsalted almonds",
+      "k": 580,
+      "p": 21
+    },
+    "cottage": {
+      "label": "low-fat cottage cheese",
+      "k": 82,
+      "p": 12
+    },
+    "pear": {
+      "label": "pear (edible portion)",
+      "k": 57,
+      "p": 0.4
+    },
+    "chicken": {
+      "label": "skinless chicken breast (raw)",
+      "k": 110,
+      "p": 23
+    },
+    "rice": {
+      "label": "rice (dry)",
+      "k": 360,
+      "p": 7
+    },
+    "turkey": {
+      "label": "turkey breast (raw)",
+      "k": 110,
+      "p": 24
+    },
+    "pasta": {
+      "label": "wholegrain pasta (dry)",
+      "k": 350,
+      "p": 13
+    },
+    "passata": {
+      "label": "plain passata",
+      "k": 30,
+      "p": 1.5
+    },
+    "parmesan": {
+      "label": "Parmesan",
+      "k": 400,
+      "p": 33
+    },
+    "beef": {
+      "label": "5%-fat minced beef (raw)",
+      "k": 137,
+      "p": 21
+    },
+    "quinoa": {
+      "label": "quinoa (dry)",
+      "k": 368,
+      "p": 14
+    },
+    "chickpeas": {
+      "label": "chickpeas (cooked/drained)",
+      "k": 120,
+      "p": 7
+    },
+    "salmon": {
+      "label": "salmon (raw)",
+      "k": 208,
+      "p": 20
+    },
+    "beans": {
+      "label": "kidney beans (cooked/drained)",
+      "k": 95,
+      "p": 6.5
+    },
+    "lentils": {
+      "label": "lentils (cooked/drained)",
+      "k": 116,
+      "p": 9
+    },
+    "tofu": {
+      "label": "firm tofu (~150 kcal, 16 g protein/100 g)",
+      "k": 150,
+      "p": 16
+    },
+    "cod": {
+      "label": "cod (raw)",
+      "k": 82,
+      "p": 18
+    },
+    "avocado": {
+      "label": "avocado flesh",
+      "k": 160,
+      "p": 2
+    },
+    "sweetpotato": {
+      "label": "sweet potato (raw)",
+      "k": 86,
+      "p": 1.6
+    }
+  },
+  "meals": {
+    "A": {
+      "name": "Berry overnight oats",
+      "items": {
+        "oats": 40,
+        "milk": 200,
+        "skyr": 200,
+        "berries": 100,
+        "walnuts": 15
+      },
+      "prep": "Soak the oats in the milk (add water as needed), then mix in the skyr and top with berries and walnuts.",
+      "k": 516.1,
+      "p": 37.25
+    },
+    "B": {
+      "name": "Egg and potato breakfast",
+      "items": {
+        "eggs": 100,
+        "potatoes": 100,
+        "veg": 150,
+        "oil": 5,
+        "skyr": 200,
+        "orange": 150
+      },
+      "prep": "Use 2 large eggs. Pre-cook the potatoes, then pan-cook with vegetables and the measured oil. Serve the skyr and orange alongside.",
+      "k": 515,
+      "p": 40.95
+    },
+    "C": {
+      "name": "Banana yogurt bowl",
+      "items": {
+        "yogurt": 250,
+        "oats": 40,
+        "banana": 120,
+        "chia": 5,
+        "walnuts": 5
+      },
+      "prep": "Mix everything together; add water and soak if you prefer softer oats.",
+      "k": 494.3,
+      "p": 31.87
+    },
+    "S1": {
+      "name": "Skyr, apple and almonds",
+      "items": {
+        "skyr": 200,
+        "apple": 150,
+        "almonds": 10
+      },
+      "k": 262,
+      "p": 24.55
+    },
+    "S2": {
+      "name": "Cottage cheese, banana and walnuts",
+      "items": {
+        "cottage": 200,
+        "banana": 100,
+        "walnuts": 10
+      },
+      "k": 318.4,
+      "p": 26.6
+    },
+    "S3": {
+      "name": "Skyr, pear and almonds",
+      "items": {
+        "skyr": 250,
+        "pear": 150,
+        "almonds": 10
+      },
+      "k": 301,
+      "p": 30.200000000000003
+    },
+    "L1": {
+      "name": "Chicken and rice bowl",
+      "items": {
+        "chicken": 170,
+        "rice": 50,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Cook the rice and grill or pan-cook the chicken and vegetables. Use lemon, garlic and herbs; all cooking oil is included.",
+      "k": 544.5,
+      "p": 47.6
+    },
+    "L2": {
+      "name": "Turkey tomato pasta",
+      "items": {
+        "turkey": 170,
+        "pasta": 60,
+        "passata": 150,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Cook turkey strips and vegetables in the measured oil, add passata, and serve over the cooked pasta. Season with garlic, oregano and pepper.",
+      "k": 602,
+      "p": 54.849999999999994
+    },
+    "L3": {
+      "name": "Beef and potato plate",
+      "items": {
+        "beef": 150,
+        "potatoes": 200,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Shape beef into a plain patty or brown it loose. Serve with boiled or roasted potatoes and vegetables.",
+      "k": 537,
+      "p": 40.5
+    },
+    "L4": {
+      "name": "Chicken, chickpea and quinoa bowl",
+      "items": {
+        "chicken": 150,
+        "quinoa": 50,
+        "chickpeas": 100,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Cook quinoa and chicken. Combine with rinsed chickpeas, vegetables, oil and lemon.",
+      "k": 629,
+      "p": 52.5
+    },
+    "L5": {
+      "name": "Turkey tomato pasta",
+      "items": {
+        "turkey": 170,
+        "pasta": 50,
+        "passata": 150,
+        "veg": 200,
+        "oil": 10
+      },
+      "k": 567,
+      "p": 53.55,
+      "prep": "Cook turkey strips and vegetables in the measured oil, add passata, and serve over the cooked pasta. Season with garlic, oregano and pepper."
+    },
+    "D1": {
+      "name": "Salmon, potatoes and broccoli",
+      "items": {
+        "salmon": 160,
+        "potatoes": 250,
+        "veg": 250,
+        "oil": 5
+      },
+      "prep": "Bake the salmon and potatoes using the measured oil; steam broccoli.",
+      "k": 657.8,
+      "p": 42
+    },
+    "D2": {
+      "name": "Tofu vegetable rice bowl",
+      "items": {
+        "tofu": 200,
+        "rice": 20,
+        "veg": 250,
+        "oil": 5
+      },
+      "prep": "Cook rice. Pan-cook tofu and vegetables in oil; season with ginger, garlic and lime.",
+      "k": 504.5,
+      "p": 38.4
+    },
+    "D3": {
+      "name": "Chicken and sweet potato",
+      "items": {
+        "chicken": 180,
+        "sweetpotato": 250,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Roast the sweet potatoes and chicken using the oil; serve with vegetables.",
+      "k": 590.5,
+      "p": 50.4
+    },
+    "D4": {
+      "name": "Chicken, bean and lentil chilli",
+      "items": {
+        "beans": 100,
+        "lentils": 150,
+        "passata": 200,
+        "veg": 200,
+        "oil": 10,
+        "chicken": 100
+      },
+      "prep": "Cook the diced chicken and peppers/onions in the measured oil, add beans, lentils and passata, and simmer until the chicken is fully cooked. Season with cumin, paprika and garlic.",
+      "k": 599,
+      "p": 50
+    },
+    "D5": {
+      "name": "Cod, rice and avocado",
+      "items": {
+        "cod": 200,
+        "rice": 60,
+        "veg": 250,
+        "avocado": 60,
+        "oil": 10
+      },
+      "prep": "Bake the cod, cook rice and vegetables, and serve with avocado and lemon. Use the measured oil for cooking or dressing.",
+      "k": 653.5,
+      "p": 46.400000000000006
+    },
+    "D6": {
+      "name": "Vegetable omelette and potatoes",
+      "items": {
+        "eggs": 150,
+        "potatoes": 150,
+        "cottage": 150,
+        "veg": 250,
+        "oil": 5
+      },
+      "prep": "Use 3 large eggs for the omelette. Serve with pre-cooked potatoes and cottage cheese.",
+      "k": 587,
+      "p": 44.9
+    },
+    "D7": {
+      "name": "Lean beef tomato pasta",
+      "items": {
+        "beef": 150,
+        "pasta": 60,
+        "passata": 200,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Brown beef with vegetables in the oil, add passata, and serve over pasta.",
+      "k": 635.5,
+      "p": 46.3
+    }
+  },
+  "days": [
+    {
+      "name": "Monday",
+      "activity": "Gym",
+      "ids": [
+        "A",
+        "S1",
+        "L1",
+        "D1"
+      ],
+      "k": 1980.3999999999999,
+      "p": 151.4
+    },
+    {
+      "name": "Tuesday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "B",
+        "S2",
+        "L2",
+        "D2"
+      ],
+      "k": 1939.9,
+      "p": 160.8
+    },
+    {
+      "name": "Wednesday",
+      "activity": "Climbing",
+      "ids": [
+        "C",
+        "S1",
+        "L4",
+        "D3"
+      ],
+      "k": 1975.8,
+      "p": 159.32
+    },
+    {
+      "name": "Thursday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "A",
+        "S3",
+        "L3",
+        "D4"
+      ],
+      "k": 1953.1,
+      "p": 157.95
+    },
+    {
+      "name": "Friday",
+      "activity": "Gym",
+      "ids": [
+        "B",
+        "S1",
+        "L1",
+        "D5"
+      ],
+      "k": 1975,
+      "p": 159.5
+    },
+    {
+      "name": "Saturday",
+      "activity": "Climbing",
+      "ids": [
+        "C",
+        "S2",
+        "L5",
+        "D6"
+      ],
+      "k": 1966.7,
+      "p": 156.92
+    },
+    {
+      "name": "Sunday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "A",
+        "S1",
+        "L1",
+        "D7"
+      ],
+      "k": 1958.1,
+      "p": 155.7
+    }
+  ],
+  "shopping": {
+    "oats": 200,
+    "milk": 600,
+    "skyr": 2050,
+    "berries": 300,
+    "walnuts": 75,
+    "apple": 600,
+    "almonds": 50,
+    "chicken": 940,
+    "rice": 230,
+    "veg": 3550,
+    "oil": 135,
+    "salmon": 160,
+    "potatoes": 800,
+    "eggs": 350,
+    "orange": 300,
+    "cottage": 550,
+    "banana": 440,
+    "turkey": 340,
+    "pasta": 170,
+    "passata": 700,
+    "tofu": 200,
+    "yogurt": 500,
+    "chia": 10,
+    "quinoa": 50,
+    "chickpeas": 100,
+    "sweetpotato": 250,
+    "pear": 150,
+    "beef": 300,
+    "beans": 100,
+    "lentils": 150,
+    "cod": 200,
+    "avocado": 60
+  },
+  "avgK": 1964.1428571428573,
+  "avgP": 157.36999999999998
+}

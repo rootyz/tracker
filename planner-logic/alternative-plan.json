@@ -1,0 +1,640 @@
+{
+  "foods": {
+    "oats": {
+      "label": "oats (dry)",
+      "k": 370,
+      "p": 13
+    },
+    "milk": {
+      "label": "semi-skimmed milk (ml)",
+      "k": 47,
+      "p": 3.4
+    },
+    "skyr": {
+      "label": "plain low-fat skyr",
+      "k": 63,
+      "p": 11
+    },
+    "berries": {
+      "label": "berries",
+      "k": 50,
+      "p": 1
+    },
+    "walnuts": {
+      "label": "unsalted walnuts",
+      "k": 654,
+      "p": 15
+    },
+    "eggs": {
+      "label": "eggs (edible weight)",
+      "k": 144,
+      "p": 12.6
+    },
+    "potatoes": {
+      "label": "potatoes (raw)",
+      "k": 77,
+      "p": 2
+    },
+    "veg": {
+      "label": "mixed vegetables (raw)",
+      "k": 35,
+      "p": 2
+    },
+    "oil": {
+      "label": "olive oil",
+      "k": 900,
+      "p": 0
+    },
+    "orange": {
+      "label": "orange (peeled)",
+      "k": 47,
+      "p": 0.9
+    },
+    "yogurt": {
+      "label": "plain 2% Greek yogurt (9\u201310 g protein/100 g)",
+      "k": 73,
+      "p": 9.5
+    },
+    "banana": {
+      "label": "banana (peeled)",
+      "k": 89,
+      "p": 1.1
+    },
+    "chia": {
+      "label": "chia seeds",
+      "k": 486,
+      "p": 17
+    },
+    "apple": {
+      "label": "apple (edible portion)",
+      "k": 52,
+      "p": 0.3
+    },
+    "almonds": {
+      "label": "unsalted almonds",
+      "k": 580,
+      "p": 21
+    },
+    "cottage": {
+      "label": "low-fat cottage cheese",
+      "k": 82,
+      "p": 12
+    },
+    "pear": {
+      "label": "pear (edible portion)",
+      "k": 57,
+      "p": 0.4
+    },
+    "chicken": {
+      "label": "skinless chicken breast (raw)",
+      "k": 110,
+      "p": 23
+    },
+    "rice": {
+      "label": "rice (dry)",
+      "k": 360,
+      "p": 7
+    },
+    "turkey": {
+      "label": "turkey breast (raw)",
+      "k": 110,
+      "p": 24
+    },
+    "pasta": {
+      "label": "wholegrain pasta (dry)",
+      "k": 350,
+      "p": 13
+    },
+    "passata": {
+      "label": "plain passata",
+      "k": 30,
+      "p": 1.5
+    },
+    "parmesan": {
+      "label": "Parmesan",
+      "k": 400,
+      "p": 33
+    },
+    "beef": {
+      "label": "5%-fat minced beef (raw)",
+      "k": 137,
+      "p": 21
+    },
+    "quinoa": {
+      "label": "quinoa (dry)",
+      "k": 368,
+      "p": 14
+    },
+    "chickpeas": {
+      "label": "chickpeas (cooked/drained)",
+      "k": 120,
+      "p": 7
+    },
+    "salmon": {
+      "label": "salmon (raw)",
+      "k": 208,
+      "p": 20
+    },
+    "beans": {
+      "label": "kidney beans (cooked/drained)",
+      "k": 95,
+      "p": 6.5
+    },
+    "lentils": {
+      "label": "lentils (cooked/drained)",
+      "k": 116,
+      "p": 9
+    },
+    "tofu": {
+      "label": "firm tofu (~150 kcal, 16 g protein/100 g)",
+      "k": 150,
+      "p": 16
+    },
+    "cod": {
+      "label": "cod (raw)",
+      "k": 82,
+      "p": 18
+    },
+    "avocado": {
+      "label": "avocado flesh",
+      "k": 160,
+      "p": 2
+    },
+    "sweetpotato": {
+      "label": "sweet potato (raw)",
+      "k": 86,
+      "p": 1.6
+    }
+  },
+  "meals": {
+    "PDF0-0": {
+      "name": "Berry overnight oats \u00b7 extra protein",
+      "items": {
+        "oats": 40,
+        "milk": 200,
+        "skyr": 300.0,
+        "berries": 100,
+        "walnuts": 15,
+        "almonds": 10
+      },
+      "prep": "Soak the oats in the milk (add water as needed), then mix in the skyr and top with berries and walnuts. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 637.1,
+      "p": 50.35
+    },
+    "PDF0-1": {
+      "name": "apple (edible portion)",
+      "items": {
+        "apple": 150
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 78.0,
+      "p": 0.45
+    },
+    "PDF0-2": {
+      "name": "Chicken and rice bowl",
+      "items": {
+        "chicken": 170,
+        "rice": 50,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Cook the rice and grill or pan-cook the chicken and vegetables. Use lemon, garlic and herbs; all cooking oil is included.",
+      "k": 544.5,
+      "p": 47.6
+    },
+    "PDF0-3": {
+      "name": "Salmon, potatoes and broccoli + dairy",
+      "items": {
+        "salmon": 160,
+        "potatoes": 250,
+        "veg": 250,
+        "oil": 5,
+        "skyr": 100.0
+      },
+      "prep": "Bake the salmon and potatoes using the measured oil; steam broccoli. Serve the redistributed 100 g plain low-fat skyr alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 720.8,
+      "p": 53.0
+    },
+    "PDF1-0": {
+      "name": "Egg and potato breakfast \u00b7 extra protein",
+      "items": {
+        "eggs": 100,
+        "potatoes": 100,
+        "veg": 150,
+        "oil": 5,
+        "skyr": 200,
+        "orange": 150,
+        "walnuts": 10,
+        "cottage": 100.0
+      },
+      "prep": "Use 2 large eggs. Pre-cook the potatoes, then pan-cook with vegetables and the measured oil. Serve the skyr and orange alongside. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 662.4,
+      "p": 54.45
+    },
+    "PDF1-1": {
+      "name": "banana (peeled)",
+      "items": {
+        "banana": 100
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 89.0,
+      "p": 1.1
+    },
+    "PDF1-2": {
+      "name": "Turkey tomato pasta",
+      "items": {
+        "turkey": 170,
+        "pasta": 60,
+        "passata": 150,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Cook turkey strips and vegetables in the measured oil, add passata, and serve over the cooked pasta. Season with garlic, oregano and pepper.",
+      "k": 602.0,
+      "p": 54.85
+    },
+    "PDF1-3": {
+      "name": "Tofu vegetable rice bowl + dairy",
+      "items": {
+        "tofu": 200,
+        "rice": 20,
+        "veg": 250,
+        "oil": 5,
+        "cottage": 100.0
+      },
+      "prep": "Cook rice. Pan-cook tofu and vegetables in oil; season with ginger, garlic and lime. Serve the redistributed 100 g low-fat cottage cheese alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 586.5,
+      "p": 50.4
+    },
+    "PDF2-0": {
+      "name": "Banana yogurt bowl \u00b7 extra protein",
+      "items": {
+        "yogurt": 250,
+        "oats": 40,
+        "banana": 120,
+        "chia": 5,
+        "walnuts": 5,
+        "almonds": 10,
+        "skyr": 100.0
+      },
+      "prep": "Mix everything together; add water and soak if you prefer softer oats. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 615.3,
+      "p": 44.97
+    },
+    "PDF2-1": {
+      "name": "apple (edible portion)",
+      "items": {
+        "apple": 150
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 78.0,
+      "p": 0.45
+    },
+    "PDF2-2": {
+      "name": "Chicken, chickpea and quinoa bowl",
+      "items": {
+        "chicken": 150,
+        "quinoa": 50,
+        "chickpeas": 100,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Cook quinoa and chicken. Combine with rinsed chickpeas, vegetables, oil and lemon.",
+      "k": 629.0,
+      "p": 52.5
+    },
+    "PDF2-3": {
+      "name": "Chicken and sweet potato + dairy",
+      "items": {
+        "chicken": 180,
+        "sweetpotato": 250,
+        "veg": 250,
+        "oil": 10,
+        "skyr": 100.0
+      },
+      "prep": "Roast the sweet potatoes and chicken using the oil; serve with vegetables. Serve the redistributed 100 g plain low-fat skyr alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 653.5,
+      "p": 61.4
+    },
+    "PDF3-0": {
+      "name": "Berry overnight oats \u00b7 extra protein",
+      "items": {
+        "oats": 40,
+        "milk": 200,
+        "skyr": 325.0,
+        "berries": 100,
+        "walnuts": 15,
+        "almonds": 10
+      },
+      "prep": "Soak the oats in the milk (add water as needed), then mix in the skyr and top with berries and walnuts. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 652.85,
+      "p": 53.1
+    },
+    "PDF3-1": {
+      "name": "pear (edible portion)",
+      "items": {
+        "pear": 150
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 85.5,
+      "p": 0.6
+    },
+    "PDF3-2": {
+      "name": "Beef and potato plate",
+      "items": {
+        "beef": 150,
+        "potatoes": 200,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Shape beef into a plain patty or brown it loose. Serve with boiled or roasted potatoes and vegetables.",
+      "k": 537.0,
+      "p": 40.5
+    },
+    "PDF3-3": {
+      "name": "Chicken, bean and lentil chilli + dairy",
+      "items": {
+        "beans": 100,
+        "lentils": 150,
+        "passata": 200,
+        "veg": 200,
+        "oil": 10,
+        "chicken": 100,
+        "skyr": 125.0
+      },
+      "prep": "Cook the diced chicken and peppers/onions in the measured oil, add beans, lentils and passata, and simmer until the chicken is fully cooked. Season with cumin, paprika and garlic. Serve the redistributed 125 g plain low-fat skyr alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 677.75,
+      "p": 63.75
+    },
+    "PDF4-0": {
+      "name": "Egg and potato breakfast \u00b7 extra protein",
+      "items": {
+        "eggs": 100,
+        "potatoes": 100,
+        "veg": 150,
+        "oil": 5,
+        "skyr": 300.0,
+        "orange": 150,
+        "almonds": 10
+      },
+      "prep": "Use 2 large eggs. Pre-cook the potatoes, then pan-cook with vegetables and the measured oil. Serve the skyr and orange alongside. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 636.0,
+      "p": 54.05
+    },
+    "PDF4-1": {
+      "name": "apple (edible portion)",
+      "items": {
+        "apple": 150
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 78.0,
+      "p": 0.45
+    },
+    "PDF4-2": {
+      "name": "Chicken and rice bowl",
+      "items": {
+        "chicken": 170,
+        "rice": 50,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Cook the rice and grill or pan-cook the chicken and vegetables. Use lemon, garlic and herbs; all cooking oil is included.",
+      "k": 544.5,
+      "p": 47.6
+    },
+    "PDF4-3": {
+      "name": "Cod, rice and avocado + dairy",
+      "items": {
+        "cod": 200,
+        "rice": 60,
+        "veg": 250,
+        "avocado": 60,
+        "oil": 10,
+        "skyr": 100.0
+      },
+      "prep": "Bake the cod, cook rice and vegetables, and serve with avocado and lemon. Use the measured oil for cooking or dressing. Serve the redistributed 100 g plain low-fat skyr alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 716.5,
+      "p": 57.4
+    },
+    "PDF5-0": {
+      "name": "Banana yogurt bowl \u00b7 extra protein",
+      "items": {
+        "yogurt": 250,
+        "oats": 40,
+        "banana": 120,
+        "chia": 5,
+        "walnuts": 15,
+        "cottage": 100.0
+      },
+      "prep": "Mix everything together; add water and soak if you prefer softer oats. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 641.7,
+      "p": 45.37
+    },
+    "PDF5-1": {
+      "name": "banana (peeled)",
+      "items": {
+        "banana": 100
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 89.0,
+      "p": 1.1
+    },
+    "PDF5-2": {
+      "name": "Turkey tomato pasta",
+      "items": {
+        "turkey": 170,
+        "pasta": 50,
+        "passata": 150,
+        "veg": 200,
+        "oil": 10
+      },
+      "prep": "Cook turkey strips and vegetables in the measured oil, add passata, and serve over the cooked pasta. Season with garlic, oregano and pepper.",
+      "k": 567.0,
+      "p": 53.55
+    },
+    "PDF5-3": {
+      "name": "Vegetable omelette and potatoes + dairy",
+      "items": {
+        "eggs": 150,
+        "potatoes": 150,
+        "cottage": 250.0,
+        "veg": 250,
+        "oil": 5
+      },
+      "prep": "Use 3 large eggs for the omelette. Serve with pre-cooked potatoes and cottage cheese. Serve the redistributed 100 g low-fat cottage cheese alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 669.0,
+      "p": 56.9
+    },
+    "PDF6-0": {
+      "name": "Berry overnight oats \u00b7 extra protein",
+      "items": {
+        "oats": 40,
+        "milk": 200,
+        "skyr": 300.0,
+        "berries": 100,
+        "walnuts": 15,
+        "almonds": 10
+      },
+      "prep": "Soak the oats in the milk (add water as needed), then mix in the skyr and top with berries and walnuts. Use the full portions listed here, including the redistributed dairy and nuts.",
+      "k": 637.1,
+      "p": 50.35
+    },
+    "PDF6-1": {
+      "name": "apple (edible portion)",
+      "items": {
+        "apple": 150
+      },
+      "prep": "Eat this fruit separately or with lunch. It is already included in your daily total.",
+      "k": 78.0,
+      "p": 0.45
+    },
+    "PDF6-2": {
+      "name": "Chicken and rice bowl",
+      "items": {
+        "chicken": 170,
+        "rice": 50,
+        "veg": 250,
+        "oil": 10
+      },
+      "prep": "Cook the rice and grill or pan-cook the chicken and vegetables. Use lemon, garlic and herbs; all cooking oil is included.",
+      "k": 544.5,
+      "p": 47.6
+    },
+    "PDF6-3": {
+      "name": "Lean beef tomato pasta + dairy",
+      "items": {
+        "beef": 150,
+        "pasta": 60,
+        "passata": 200,
+        "veg": 200,
+        "oil": 10,
+        "skyr": 100.0
+      },
+      "prep": "Brown beef with vegetables in the oil, add passata, and serve over pasta. Serve the redistributed 100 g plain low-fat skyr alongside or as dessert; the ingredient list shows the combined amounts.",
+      "k": 698.5,
+      "p": 57.3
+    }
+  },
+  "days": [
+    {
+      "name": "Monday",
+      "activity": "Gym",
+      "ids": [
+        "PDF0-0",
+        "PDF0-1",
+        "PDF0-2",
+        "PDF0-3"
+      ],
+      "k": 1980.4,
+      "p": 151.4
+    },
+    {
+      "name": "Tuesday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "PDF1-0",
+        "PDF1-1",
+        "PDF1-2",
+        "PDF1-3"
+      ],
+      "k": 1939.9,
+      "p": 160.79999999999998
+    },
+    {
+      "name": "Wednesday",
+      "activity": "Climbing",
+      "ids": [
+        "PDF2-0",
+        "PDF2-1",
+        "PDF2-2",
+        "PDF2-3"
+      ],
+      "k": 1975.8,
+      "p": 159.32
+    },
+    {
+      "name": "Thursday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "PDF3-0",
+        "PDF3-1",
+        "PDF3-2",
+        "PDF3-3"
+      ],
+      "k": 1953.1,
+      "p": 157.95
+    },
+    {
+      "name": "Friday",
+      "activity": "Gym",
+      "ids": [
+        "PDF4-0",
+        "PDF4-1",
+        "PDF4-2",
+        "PDF4-3"
+      ],
+      "k": 1975.0,
+      "p": 159.5
+    },
+    {
+      "name": "Saturday",
+      "activity": "Climbing",
+      "ids": [
+        "PDF5-0",
+        "PDF5-1",
+        "PDF5-2",
+        "PDF5-3"
+      ],
+      "k": 1966.7,
+      "p": 156.92
+    },
+    {
+      "name": "Sunday",
+      "activity": "Walk / recovery",
+      "ids": [
+        "PDF6-0",
+        "PDF6-1",
+        "PDF6-2",
+        "PDF6-3"
+      ],
+      "k": 1958.1,
+      "p": 155.7
+    }
+  ],
+  "shopping": {
+    "oats": 200,
+    "milk": 600,
+    "skyr": 2050,
+    "berries": 300,
+    "walnuts": 75,
+    "apple": 600,
+    "almonds": 50,
+    "chicken": 940,
+    "rice": 230,
+    "veg": 3550,
+    "oil": 135,
+    "salmon": 160,
+    "potatoes": 800,
+    "eggs": 350,
+    "orange": 300,
+    "cottage": 550,
+    "banana": 440,
+    "turkey": 340,
+    "pasta": 170,
+    "passata": 700,
+    "tofu": 200,
+    "yogurt": 500,
+    "chia": 10,
+    "quinoa": 50,
+    "chickpeas": 100,
+    "sweetpotato": 250,
+    "pear": 150,
+    "beef": 300,
+    "beans": 100,
+    "lentils": 150,
+    "cod": 200,
+    "avocado": 60
+  },
+  "avgK": 1964.1428571428573,
+  "avgP": 157.36999999999998
+}
